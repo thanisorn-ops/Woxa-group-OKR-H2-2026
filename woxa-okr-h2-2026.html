@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKR Revision H2/2026 — Woxa Group</title>
+<style>
+  :root{
+    --navy:#0f2044;--navy-light:#1a3360;--blue:#1d4ed8;--blue-light:#3b82f6;
+    --blue-bg:#eff6ff;--bg:#f0f4f8;--white:#fff;--border:#e2e8f0;
+    --text:#1e293b;--text-muted:#64748b;--sidebar-w:220px;
+    --scaled:#059669;--scaled-bg:#ecfdf5;
+    --continued:#2563eb;--continued-bg:#eff6ff;
+    --new:#7c3aed;--new-bg:#f5f3ff;
+    --done:#94a3b8;--done-bg:#f1f5f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);}
+
+  /* HERO */
+  #hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 55%,#1e4db7 100%);color:white;padding:44px 40px 36px;position:relative;overflow:hidden;}
+  #hero::before{content:'';position:absolute;top:-80px;right:-60px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,0.04);}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .hero-brand{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.65;margin-bottom:14px;}
+  .hero-title{font-size:36px;font-weight:800;line-height:1.1;margin-bottom:8px;}
+  .hero-title span{color:#60a5fa;}
+  .hero-sub{font-size:15px;opacity:.65;margin-bottom:22px;}
+  .hero-meta{display:flex;gap:24px;font-size:13px;opacity:.6;flex-wrap:wrap;}
+  .hero-meta strong{opacity:1;font-weight:700;}
+  .btn-export{background:white;color:var(--navy);border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.15);flex-shrink:0;}
+  .btn-export:hover{background:#dbeafe;transform:translateY(-1px);}
+
+  /* NAV TABS */
+  #nav-tabs{background:white;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:0;padding:0 32px;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .tab-btn{padding:14px 22px;font-size:14px;font-weight:600;color:var(--text-muted);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:8px;}
+  .tab-btn:hover{color:var(--blue);}
+  .tab-btn.active{color:var(--blue);border-bottom-color:var(--blue);}
+  .tab-stats{display:flex;gap:10px;margin-left:auto;align-items:center;flex-wrap:wrap;}
+  .stat-chip{display:flex;align-items:center;gap:6px;padding:4px 11px;border-radius:16px;font-size:11.5px;font-weight:600;border:1.5px solid transparent;}
+  .stat-chip.total{background:var(--navy);color:white;}
+  .stat-chip.scaled{background:var(--scaled-bg);color:var(--scaled);border-color:#a7f3d0;}
+  .stat-chip.continued{background:var(--continued-bg);color:var(--continued);border-color:#bfdbfe;}
+  .stat-chip.new{background:var(--new-bg);color:var(--new);border-color:#ddd6fe;}
+  .stat-chip.done{background:var(--done-bg);color:var(--done);border-color:#cbd5e1;}
+  .stat-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+  /* PAGES */
+  .page{display:none;}
+  .page.active{display:block;}
+
+  /* ── OVERVIEW PAGE ── */
+  #overview-page{padding:32px 36px;}
+  .summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+  .summary-card{background:white;border-radius:14px;padding:20px 22px;border:1px solid var(--border);text-align:center;}
+  .summary-card .big-num{font-size:36px;font-weight:800;line-height:1;margin-bottom:4px;}
+  .summary-card .lbl{font-size:12px;color:var(--text-muted);font-weight:500;}
+  .summary-card .sub-lbl{font-size:11px;color:var(--text-muted);margin-top:2px;}
+  .section-hd{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .section-hd h2{font-size:18px;font-weight:700;}
+  .section-hd .pill{font-size:11px;background:var(--blue-bg);color:var(--blue);padding:3px 10px;border-radius:10px;font-weight:600;}
+  .ai-banner{background:linear-gradient(135deg,#f0f9ff,#eff6ff);border:1px solid #bfdbfe;border-radius:14px;padding:20px 24px;margin-bottom:28px;display:flex;align-items:flex-start;gap:16px;}
+  .ai-icon{font-size:28px;flex-shrink:0;}
+  .ai-banner h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .ai-banner p{font-size:13px;color:var(--text-muted);line-height:1.65;}
+  .teams-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .team-card{background:white;border-radius:14px;border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s,transform .15s;}
+  .team-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.1);transform:translateY(-1px);}
+  .team-card-header{padding:16px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);}
+  .tc-badge{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .tc-name{font-size:15px;font-weight:700;}
+  .tc-sub{font-size:11px;color:var(--text-muted);margin-top:1px;}
+  .tc-link{margin-left:auto;font-size:11.5px;color:var(--blue);cursor:pointer;font-weight:600;white-space:nowrap;flex-shrink:0;}
+  .tc-link:hover{text-decoration:underline;}
+  .team-card-body{padding:14px 18px;}
+  .analysis-headline{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .analysis-detail{font-size:12px;color:var(--text-muted);line-height:1.65;margin-bottom:12px;}
+  .highlight-pill{font-size:11px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:3px 10px;border-radius:8px;font-weight:600;display:inline-block;}
+  .kr-dist{margin-top:12px;}
+  .dist-label{font-size:11px;color:var(--text-muted);margin-bottom:5px;display:flex;justify-content:space-between;}
+  .dist-bar{height:7px;border-radius:4px;background:var(--bg);overflow:hidden;display:flex;gap:1px;}
+  .dist-seg{height:100%;}
+  .dist-seg.Scaled{background:var(--scaled);}
+  .dist-seg.Continued{background:var(--continued);}
+  .dist-seg.New{background:var(--new);}
+  .dist-seg.Done{background:var(--done);}
+  .dist-badges{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+  .dist-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px;}
+  .dist-badge.Scaled{background:var(--scaled-bg);color:var(--scaled);}
+  .dist-badge.Continued{background:var(--continued-bg);color:var(--continued);}
+  .dist-badge.New{background:var(--new-bg);color:var(--new);}
+  .dist-badge.Done{background:var(--done-bg);color:var(--done);}
+
+  /* ── DETAIL PAGE ── */
+  #detail-page{display:flex;min-height:calc(100vh - 60px);}
+  #sidebar{width:var(--sidebar-w);flex-shrink:0;background:white;border-right:1px solid var(--border);position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:12px 0;}
+  .sidebar-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);padding:8px 18px 5px;margin-top:6px;}
+  .sidebar-item{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;font-size:13px;color:var(--text-muted);}
+  .sidebar-item:hover{background:var(--bg);color:var(--text);}
+  .sidebar-item.active{background:var(--blue-bg);color:var(--blue);border-left-color:var(--blue);font-weight:600;}
+  .sidebar-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+  .sidebar-subtitle{font-size:10px;color:var(--text-muted);display:block;margin-top:1px;font-weight:400;}
+  #detail-content{flex:1;padding:28px 32px;min-width:0;}
+  .intro-card{background:linear-gradient(135deg,var(--blue-bg),#f0f9ff);border:1px solid #bfdbfe;border-radius:14px;padding:20px 24px;margin-bottom:26px;}
+  .intro-card h2{font-size:14px;color:var(--blue);margin-bottom:6px;}
+  .intro-card p{font-size:13px;color:var(--text-muted);line-height:1.65;}
+  .intro-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .intro-chip{font-size:11px;padding:3px 11px;border-radius:12px;font-weight:600;background:white;border:1px solid var(--border);}
+  .team-section{margin-bottom:44px;scroll-margin-top:70px;}
+  .team-header{display:flex;align-items:center;gap:13px;margin-bottom:16px;padding-bottom:13px;border-bottom:2px solid var(--border);}
+  .team-badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .team-name{font-size:19px;font-weight:700;}
+  .team-subtitle{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .team-kr-count{margin-left:auto;font-size:11px;color:var(--text-muted);background:var(--bg);padding:3px 10px;border-radius:12px;border:1px solid var(--border);flex-shrink:0;}
+  .okr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .col-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;padding:5px 10px;border-radius:6px;display:inline-block;}
+  .col-label.old{background:#f1f5f9;color:var(--text-muted);}
+  .col-label.new-col{background:var(--navy);color:white;}
+  .objective-block{background:white;border:1px solid var(--border);border-radius:11px;margin-bottom:11px;overflow:hidden;}
+  .objective-block:hover{box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  .objective-block.old-obj{opacity:.6;}
+  .obj-header{padding:10px 14px;background:#fafbfc;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:9px;}
+  .obj-num{font-size:10px;font-weight:700;color:white;background:var(--navy);border-radius:4px;padding:2px 6px;flex-shrink:0;margin-top:2px;}
+  .obj-text{font-size:12.5px;font-weight:600;line-height:1.5;flex:1;outline:none;min-height:18px;}
+  .obj-text[contenteditable="true"]:hover,.obj-text[contenteditable="true"]:focus{background:var(--blue-bg);border-radius:4px;padding:2px 4px;margin:-2px -4px;}
+  .obj-del{margin-left:auto;background:none;border:none;cursor:pointer;font-size:14px;opacity:0;color:#ef4444;flex-shrink:0;transition:opacity .15s;padding:0 0 0 6px;}
+  .obj-header:hover .obj-del{opacity:1;}
+  .krs-list{padding:7px 0;}
+
+  /* H1 KR row with progress */
+  .kr-item{display:flex;align-items:flex-start;gap:9px;padding:7px 14px;border-bottom:1px solid #f8fafc;position:relative;transition:background .1s;}
+  .kr-item:last-child{border-bottom:none;}
+  .kr-item:hover{background:#fafbff;}
+  .kr-bullet{width:5px;height:5px;border-radius:50%;background:#cbd5e1;flex-shrink:0;margin-top:7px;}
+  .kr-text{font-size:12.5px;line-height:1.55;flex:1;outline:none;min-height:17px;}
+  .kr-text[contenteditable="true"]:focus{background:var(--blue-bg);border-radius:3px;padding:1px 3px;margin:-1px -3px;}
+  .kr-goal{font-size:10.5px;color:var(--text-muted);background:var(--bg);border-radius:4px;padding:2px 7px;flex-shrink:0;margin-top:2px;border:1px solid var(--border);outline:none;cursor:text;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;}
+  .kr-goal[contenteditable="true"]:focus{background:#fefce8;border-color:#fbbf24;}
+
+  /* H1 Progress indicator */
+  .kr-progress-wrap{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:52px;}
+  .kr-progress-pct{font-size:11px;font-weight:700;line-height:1;}
+  .kr-progress-bar-bg{width:48px;height:4px;border-radius:3px;background:#e2e8f0;overflow:hidden;}
+  .kr-progress-bar-fill{height:100%;border-radius:3px;transition:width .4s;}
+
+  .kr-status{flex-shrink:0;margin-top:1px;}
+  .status-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;white-space:nowrap;display:inline-block;transition:all .15s;user-select:none;}
+  .status-badge.Scaled{background:var(--scaled-bg);color:var(--scaled);border-color:#a7f3d0;}
+  .status-badge.Continued{background:var(--continued-bg);color:var(--continued);border-color:#bfdbfe;}
+  .status-badge.New{background:var(--new-bg);color:var(--new);border-color:#ddd6fe;}
+  .status-badge.Done{background:var(--done-bg);color:var(--done);border-color:#cbd5e1;}
+  .status-badge:hover{transform:scale(1.06);}
+  .kr-del{background:none;border:none;cursor:pointer;font-size:12px;opacity:0;color:#ef4444;padding:0;line-height:1;margin-top:3px;flex-shrink:0;transition:opacity .15s;}
+  .kr-item:hover .kr-del{opacity:1;}
+  .add-kr-btn{background:none;border:1.5px dashed var(--border);color:var(--text-muted);border-radius:6px;padding:6px 12px;font-size:11.5px;cursor:pointer;width:calc(100% - 24px);margin:4px 12px 9px;text-align:center;transition:all .2s;}
+  .add-kr-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
+  .add-obj-btn{background:none;border:1.5px dashed var(--border);color:var(--text-muted);border-radius:10px;padding:9px;font-size:12px;cursor:pointer;width:100%;text-align:center;transition:all .2s;margin-top:8px;}
+  .add-obj-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
+  .kr-note{font-size:11px;color:var(--text-muted);margin-top:1px;outline:none;font-style:italic;min-height:13px;}
+  .kr-note:empty::before{content:'+ หมายเหตุ';opacity:.3;}
+  .kr-note:focus::before{content:'';}
+  .edit-hint{font-size:11px;color:var(--text-muted);background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:4px 11px;display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap;}
+  .team-divider{border:none;border-top:1px solid var(--border);margin-bottom:34px;}
+
+  /* DROPDOWN */
+  .status-dropdown{position:fixed;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:9999;overflow:hidden;min-width:130px;}
+  .status-opt{padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s;}
+  .status-opt:hover{background:var(--bg);}
+  .status-opt .dot{width:8px;height:8px;border-radius:50%;}
+
+  #sidebar::-webkit-scrollbar{width:3px;}
+  #sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+  @media(max-width:800px){.okr-grid,.teams-grid,.summary-row{grid-template-columns:1fr;}#sidebar{display:none;}#detail-content{padding:16px;}#overview-page{padding:16px;}}
+</style>
+</head>
+<body>
+
+<div id="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-brand">Woxa Group</div>
+      <div class="hero-title">OKR Revision<br><span>H2 / 2026</span></div>
+      <div class="hero-sub">การปรับเปลี่ยน OKR จาก H1 สู่ H2 ปี 2026</div>
+      <div class="hero-meta">
+        <span><strong>14</strong> ทีม</span>
+        <span><strong>Q3–Q4 2026</strong></span>
+        <span id="hero-date"></span>
+      </div>
+    </div>
+    <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+  </div>
+</div>
+
+<div id="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('overview',this)">📊 ภาพรวมการเปลี่ยนแปลง</button>
+  <button class="tab-btn" onclick="switchTab('detail',this)">📋 รายละเอียดแต่ละทีม</button>
+  <div class="tab-stats">
+    <div class="stat-chip total"><span class="stat-dot"></span><span id="cnt-total">0</span> KRs</div>
+    <div class="stat-chip scaled"><span class="stat-dot"></span><span id="cnt-scaled">0</span> Scaled</div>
+    <div class="stat-chip continued"><span class="stat-dot"></span><span id="cnt-continued">0</span> Continued</div>
+    <div class="stat-chip new"><span class="stat-dot"></span><span id="cnt-new">0</span> New</div>
+    <div class="stat-chip done"><span class="stat-dot"></span><span id="cnt-done">0</span> Done</div>
+  </div>
+</div>
+
+<!-- OVERVIEW PAGE -->
+<div id="overview-page" class="page active">
+  <div class="summary-row" id="summary-row">
+    <div class="summary-card"><div class="big-num" style="color:var(--navy)">14</div><div class="lbl">ทีมทั้งหมด</div><div class="sub-lbl">Q3–Q4 2026</div></div>
+    <div class="summary-card"><div class="big-num" style="color:var(--scaled)" id="big-scaled">0</div><div class="lbl">KRs Scaled</div><div class="sub-lbl">ยกระดับจาก H1</div></div>
+    <div class="summary-card"><div class="big-num" style="color:var(--new)" id="big-new">0</div><div class="lbl">KRs ใหม่</div><div class="sub-lbl">เพิ่มขึ้นใน H2</div></div>
+    <div class="summary-card"><div class="big-num" style="color:var(--done)" id="big-done">0</div><div class="lbl">KRs Done</div><div class="sub-lbl">ปิดสำเร็จแล้ว</div></div>
+  </div>
+  <div class="ai-banner">
+    <div class="ai-icon">🤖</div>
+    <div>
+      <h3>AI Analysis — ภาพรวมการเปลี่ยนแปลง OKR H1 → H2 / 2026</h3>
+      <p>โดยรวม Woxa Group มีแนวทางหลัก 3 กลุ่ม: <strong>กลุ่ม Scale &amp; Grow</strong> — ทีมที่ทำได้ดีเกินเป้าใน H1 และยกระดับเป้าหมายสูงขึ้น (Alphola, Media, Efficiency, WxTrade, Coporate affair) | <strong>กลุ่ม Stabilize &amp; Continue</strong> — ทีมที่คง OKR เดิมเพื่อรักษามาตรฐาน หรือเพิ่ง set OKR ล่าสุด (HR, Finance, Legal, Trust finance, Monterya) | <strong>กลุ่ม Restructure &amp; Expand</strong> — ทีมที่ปรับโครงสร้าง OKR ใหม่เพื่อรองรับ Roadmap ใหม่ (GM, WoxaLab, Opshub)</p>
+    </div>
+  </div>
+  <div class="section-hd"><h2>วิเคราะห์รายทีม</h2><span class="pill">14 ทีม</span></div>
+  <div class="teams-grid" id="teams-grid"></div>
+</div>
+
+<!-- DETAIL PAGE -->
+<div id="detail-page" class="page">
+  <nav id="sidebar"><div class="sidebar-label">14 ทีม</div><div id="sidebar-list"></div></nav>
+  <main id="detail-content">
+    <div class="intro-card">
+      <h2>📋 OKR รายทีม H2/2026 — แก้ไขได้โดยตรง</h2>
+      <p>H1 แสดง %Progress จากข้อมูลจริง · คลิกข้อความเพื่อแก้ไข H2 · คลิก badge เพื่อเปลี่ยนสถานะ · เพิ่ม/ลบ KR และ Objective ได้</p>
+      <div class="intro-chips">
+        <span class="intro-chip" style="color:var(--scaled);border-color:#a7f3d0">🟢 Scaled</span>
+        <span class="intro-chip" style="color:var(--continued);border-color:#bfdbfe">🔵 Continued</span>
+        <span class="intro-chip" style="color:var(--new);border-color:#ddd6fe">🟣 New</span>
+        <span class="intro-chip" style="color:var(--done);border-color:#cbd5e1">⚫ Done</span>
+        <div class="edit-hint" style="margin-left:auto">✏️ H2 แก้ไขได้ทุกส่วน</div>
+      </div>
+    </div>
+    <div id="teams-container"></div>
+  </main>
+</div>
+
+<div id="status-dropdown" class="status-dropdown" style="display:none;">
+  <div class="status-opt" onclick="setStatus('Scaled')"><span class="dot" style="background:var(--scaled)"></span>Scaled</div>
+  <div class="status-opt" onclick="setStatus('Continued')"><span class="dot" style="background:var(--continued)"></span>Continued</div>
+  <div class="status-opt" onclick="setStatus('New')"><span class="dot" style="background:var(--new)"></span>New</div>
+  <div class="status-opt" onclick="setStatus('Done')"><span class="dot" style="background:var(--done)"></span>Done</div>
+</div>
+
+<script>
+const TEAM_COLORS=['#1d4ed8', '#7c3aed', '#059669', '#d97706', '#dc2626', '#0891b2', '#9333ea', '#16a34a', '#ea580c', '#0f766e', '#4f46e5', '#b45309', '#be185d', '#0369a1'];
+const TEAM_ICONS=['📝', '💳', '📈', '🔍', '🎮', '👥', '💰', '⚖️', '⚙️', '🏢', '🎬', '🖥️', '🏛️', '📣'];
+const ANALYSES=[{"headline": "ปรับโครงสร้างทีมใหม่ทั้งหมด", "detail": "Re-structure ทีมเป็น 3 ส่วน: Team A (Content Production), Team B (Central Brain), Team C (Alphola Platform) ยกระดับเป้าผลิตคอนเทนต์ จาก 20 → 32 บทความ/สื่อ/เดือน (Scaled) เพิ่ม Objective ใหม่สำหรับระบบ Self-Service ส่วนกลาง และการพัฒนา Financial Platform ซึ่งเป็น New Objective ทั้งหมดสำหรับ H2", "highlight": "New Objective ทั้ง 3 เน้น platform & scale"}, {"headline": "คง 3 Objectives เดิม — ปรับเป้าให้ท้าทายขึ้น", "detail": "Scaled รายได้สุทธิจาก 19–23M → 25M บาท และ Scale โมดูล Company Review เพิ่ม KR ใหม่สำหรับ Transaction Phase 2 บางเป้าปรับลด เช่น บัญชี Cashback 1,400 → 1,000 และลูกค้า Switch 600 → 300 เพื่อให้สอดคล้องกับ Baseline จริงของ H1", "highlight": "Net Profit target +32% จาก H1"}, {"headline": "ปรับเป้า Awareness ให้สมจริง + เพิ่ม AI KR", "detail": "Scaled Brand Awareness ทุก KR โดยปรับจากเป้า +1,000% (ไม่บรรลุ) สู่ +80% จาก H1 baseline Scaled First Customer จาก 2 → 4 ราย เพิ่ม KR ใหม่ด้าน AI Search (GEO) — AI Brand Mention Rate ≥10%", "highlight": "เพิ่ม AI GEO Strategy เป็น New KR"}, {"headline": "คง OKR เดิมครบทั้ง 3 Objectives", "detail": "เนื่องจากเพิ่งตั้ง OKR ในเดือนเมษายน 2026 จึงคง KR ทั้ง 9 ไว้ครบถ้วน เป้า ARR ปรับเป็นตัวเลขรายปี (15M) แทนรายครึ่งปี (7.5M) หลาย KR ยังต่ำอยู่จึงต้องเร่งในครึ่งปีหลัง", "highlight": "ARR target ปรับเป็น 15M บาท/ปี"}, {"headline": "คง OKR เดิมทั้งหมด เร่งให้บรรลุเป้า H1", "detail": "Progress H1 ต่ำกว่าเป้าหมายมากในหลาย KR เช่น Core Feature (0.5%), Performance Improvement (11.7%) จึงดำเนินการต่อ 5 Objectives เดิม 11 KRs เพื่อให้สำเร็จในครึ่งปีหลัง", "highlight": "Focus: ปิด KR ที่ค้างจาก H1 ให้ได้"}, {"headline": "คง OKR เดิม — ปรับ OKR ไปแล้วในมีนาคม", "detail": "ทีม HR มีการปรับ OKR ใหม่ไปแล้วในเดือนมีนาคม 2026 จึงคง 4 Objectives และ 17 KRs ไว้ทั้งหมด ครอบคลุมตั้งแต่ Recruitment, People Development, HR Operations จนถึง HR Technology", "highlight": "17 KRs ครอบคลุม Recruitment → Tech HR"}, {"headline": "คง OKR เดิม รักษามาตรฐานที่ดีเยี่ยม", "detail": "H1 ทำได้ดีมาก: Accuracy 99.81% (เป้า 97%), Error Rate 99.77% (เป้า 98%), On-time 99% จึงคง 5 Objectives และ 5 KRs ไว้ทั้งหมด มุ่งรักษาระดับมาตรฐานต่อเนื่อง", "highlight": "H1 Accuracy 99.81% — รักษาระดับใน H2"}, {"headline": "คง OKR เดิม ควบคุมความเสี่ยงต่อเนื่อง", "detail": "คง 4 Objectives และ 9 KRs ครบทั้งหมด มุ่งควบคุมข้อพิพาทไม่เกิน 30M บาท/ปี จำนวนคดีไม่เกิน 3 ครั้ง/ครึ่งปี และรักษา Legal Service Satisfaction ≥90%", "highlight": "≤30M บาท/ปี ข้อพิพาท และ CSAT ≥90%"}, {"headline": "5 KRs Scaled + 1 Done — ผลงาน H1 โดดเด่น", "detail": "ทีม Efficiency ทำได้เกินเป้าใน H1 หลาย KR: ลดเวลาทำงาน 1,094 ชม./เดือน (เป้า 400), Inefficiency Survey พบ 8 ปัญหา (เป้า 2) จึง Scale 5 KRs และปิด 1 KR เป็น Done", "highlight": "ลดชั่วโมงสูญเปล่า 1,094 ชม./เดือน"}, {"headline": "คง OKR เดิม — ปรับเพิ่มเป้า M&A และ Setup", "detail": "คง 2 Objectives และ 6 KRs ปรับเพิ่มเป้า M&A Deal Closing จาก 60% → 80% และขยายการจัดตั้งบริษัทให้ครบ 100% ของประเทศเป้าหมาย", "highlight": "M&A Close Rate เพิ่มจาก 60% → 80%"}, {"headline": "8 KRs Scaled + 2 New — ยกระดับทุกมิติ", "detail": "Scaled ทุก KR ด้านคุณภาพ: Quality Score ≥90%, AI Adoption Tier 1 ≥95%, Early Delivery ≥40% เพิ่ม 2 KRs ใหม่: SLA Adherence และ AI Cost per Deliverable", "highlight": "AI Adoption Tier 1: 55% → 95%"}, {"headline": "รวม 6 ฝ่ายเป็น 3 Objectives หลัก", "detail": "ปรับโครงสร้างจาก 6 ฝ่ายแยก รวมเป็น 3 Objectives: SLA Compliance, คุณภาพบริการ, และการควบคุมต้นทุน เพิ่ม KR ใหม่สำหรับ Survey Completion Rate", "highlight": "Consolidate 6 ฝ่าย → 3 Objectives หลัก"}, {"headline": "2 KRs Scaled + 4 New — รองรับ Alphola Platform", "detail": "Scaled Satisfaction Score จาก 80% → 85% เพิ่ม 4 KRs ใหม่ทั้งหมดสำหรับรองรับโครงการ Alphola: Uptime 98%, AI Accuracy, IUX24 Stability และ SEO/GEO Strategy", "highlight": "4 New KRs สำหรับ Alphola Platform"}, {"headline": "Scaled 2 KRs เชิงกลยุทธ์ — คง OKR เดิม", "detail": "คง 4 Objectives ครบทั้งหมด Scaled Total Reach จาก +50% → +80% เมื่อเทียบปี 2025 และยกระดับ External Stakeholder Satisfaction จาก 85% → 90%", "highlight": "Total Reach target: +50% → +80% YoY"}];
+const RAW_DATA=[{"name":"Alphola","subtitle":"","h1Objectives":[],"h2Objectives":[{"id":"obj_101","title":"1. ยกระดับระบบการผลิตคอนเทนต์ที่มีประสิทธิภาพและเติบโตอย่างยั่งยืน","krs":[{"id":"kr_1001","text":"การผลิตคอนเทนท์ ≥ 32 บทความ/เดือน/สื่อ","goal":"320 บทความ/เดือน","status":"Scaled","note":""},{"id":"kr_1002","text":"ทุกบทความที่ Public ต้องมี SEO Socre / Compliance / Content Direction / CI Band Image ตามมาตรฐานที่ B กำหนด","goal":"","status":"Continued","note":""},{"id":"kr_1003","text":"On-time Delivery Rate ส่งงานตาม schedule ที่ตกลง","goal":"","status":"New","note":""},{"id":"kr_1004","text":"Distribution Rate 100% — ทุกบทความต้องมี Social Post อย่างน้อย 1 Platform จาก Platform ที่มีทั้งหมด","goal":"","status":"Done","note":""}]},{"id":"obj_102","title":"2. วางรากฐานระบบส่วนกลาง เพื่อปลดล็อกและเพิ่มประสิทธิภาพการทำงานของทุกทีม","krs":[{"id":"kr_1005","text":"ส่งมอบระบบ Self-Service สำหรับรองรับคำขอใช้งานของ Team A ได้เสร็จสมบูรณ์และทันตามกำหนดเวลา 100%","goal":"","status":"Continued","note":""},{"id":"kr_1006","text":"จัดทำคู่มือ มาตรฐาน และเปิดใช้งานกระบวนการทำงานหลักของ Team B ได้เสร็จสมบูรณ์และทันตามกำหนดเวลา 100%","goal":"","status":"Continued","note":""},{"id":"kr_1007","text":"จัดตั้งและเปิดใช้งานระบบตรวจสอบความถูกต้อง (Compliance) และการสนับสนุนทรัพยากรของ Team C ได้เสร็จสมบูรณ์และทันตามกำหนดเวลา 100%","goal":"","status":"Continued","note":""},{"id":"kr_1008","text":"Internal Satisfaction & QA Score from Team A ≥ 90%.","goal":"","status":"Continued","note":""},{"id":"kr_1009","text":"Internal Satisfaction & QA Score from Team B ≥ 90%.","goal":"","status":"Continued","note":""},{"id":"kr_1010","text":"Internal Satisfaction & QA Score from Team C ≥ 90%.","goal":"","status":"Continued","note":""}]},{"id":"obj_103","title":"3. พัฒนาและเปิดใช้งานแพลตฟอร์มอย่างสมบูรณ์แบบ","krs":[{"id":"kr_1011","text":"C 100% Launch Financial Platform ได้ — B Support Tech + Compliance","goal":"","status":"Continued","note":""}]}]},{"name":"UTSpay","subtitle":"","h1Objectives":[{"id":"obj_104","title":"สร้างคุณค่าใหม่เพื่อเสริมธุรกิจหลัก\n (Build New Value to Solidify the Core - Brokers)","krs":[{"id":"kr_1012","text":"พัฒนาและเปิดตัวโมดูล Company Review & Landing Pages เพื่อสร้างคุณค่าใหม่ (New Value) ให้กับพันธมิตร","goal":"100.0","total":"77.9","progress":"78%"},{"id":"kr_1014","text":"ใช้โมดูลใหม่ Company review (ที่เพิ่งสร้าง) และ Traffic (Top 10 SEO) เป็นอำนาจต่อรอง","goal":"100.0","total":"0.0","progress":"0%"},{"id":"kr_1016","text":"เพิ่ม Commission Margin เฉลี่ยจาก \"Brokers\" ขึ้น 10%\nหรือการเพิ่้มค่าการตลาดจากฝั่งโบรคเกอร์ ต่อจาก ภารกิจ H2 2025 เป็นโบรกใหม่หรือเก่าก็ได้","goal":"5.0","total":"0.0","progress":"0%"},{"id":"kr_1018","text":"เพิ่มจำนวน บัญชีลูกค้าใหม่ที่มีการ Cashback คืน ให้ได้ 1,400 บัญชี \nโดยเน้นการกระตุ้น (Activate) Traffic ที่ได้มาจาก 9 ประเทศ ตลาดใหม่","goal":"1400.0","total":"23.0","progress":"2%"},{"id":"kr_1020","text":"เปลี่ยนลูกค้าจาก Cashback เจ้าอื่นเช่นๆ CBFX เปลี่ยนย้ายค่ายมาใช้ UTSPAY 600 คน","goal":"600.0","total":"0.0","progress":"0%"}]},{"id":"obj_106","title":"ขยายคุณค่าสู่ธุรกิจใหม่ \n(Expand Value to New Verticals)","krs":[{"id":"kr_1022","text":"เปิดตัวบริการ Cashback ใน 3 อุตสาหกรรมใหม่ (Wire Transfer , Stock Broker , Exchange Broker) \nโดยเชื่อมต่อระบบและมีพันธมิตร (Partner) รายแรกอย่างน้อยอุตสาหกรรมละ 1 ราย","goal":"3.0","total":"0.0","progress":"0%"}]},{"id":"obj_108","title":"ประสิทธิภาพทางการเงิน\n (Financial Performance)","krs":[{"id":"kr_1024","text":"กำไรสุทธิ (Net Profit): สร้างกำไรสุทธิ (เป้าหมาย 19-23 ล้านบาท) ภายใน 6 เดือน H1 2026","goal":"19000000.0","total":"15104171.937","progress":"79%"}]}],"h2Objectives":[{"id":"obj_105","title":"สร้างคุณค่าใหม่เพื่อเสริมธุรกิจหลัก\n (Build New Value to Solidify the Core - Brokers)","krs":[{"id":"kr_1013","text":"พัฒนาและเปิดตัวโมดูล Company Review & Landing Pages เพื่อสร้างคุณค่าใหม่ (New Value) ให้กับพันธมิตร","goal":"100.0","status":"Scaled","note":""},{"id":"kr_1015","text":"ใช้โมดูลใหม่ Company review (ที่เพิ่งสร้าง) เป็นอำนาจต่อรอง","goal":"100.0","status":"Continued","note":""},{"id":"kr_1017","text":"เพิ่ม Commission Margin เฉลี่ยจาก 5 \"Brokers\" ขึ้น 10%\nหรือการเพิ่้มค่าการตลาดจากฝั่งโบรคเกอร์ ต่อจาก ภารกิจ H2 2025 เป็นโบรกใหม่หรือเก่าก็ได้","goal":"5.0","status":"Continued","note":""},{"id":"kr_1019","text":"เพิ่มจำนวน บัญชีลูกค้าใหม่ที่มีการ Cashback คืน ให้ได้ 1,400 บัญชี \nโดยเน้นการกระตุ้น (Activate) Traffic ที่ได้มาจาก 9 ประเทศ ตลาดใหม่","goal":"1000.0","status":"Continued","note":""},{"id":"kr_1021","text":"เปลี่ยนลูกค้าจาก Cashback เจ้าอื่นเช่นๆ CBFX เปลี่ยนย้ายค่ายมาใช้ UTSPAY 600 คน","goal":"300.0","status":"Continued","note":""}]},{"id":"obj_107","title":"ขยายคุณค่าสู่ธุรกิจใหม่ \n(Expand Value to New Verticals)","krs":[{"id":"kr_1023","text":"เปิดตัวบริการ Cashback ใน 4 อุตสาหกรรมใหม่ (Stock Broker , Crypto exchange, payment/E-wallet, Money transfer) \nโดยเชื่อมต่อระบบและมีพันธมิตร (Partner) รายแรกอย่างน้อยอุตสาหกรรมละ 1 ราย","goal":"4.0","status":"Continued","note":""}]},{"id":"obj_109","title":"ประสิทธิภาพทางการเงิน\n (Financial Performance)","krs":[{"id":"kr_1025","text":"กำไรสุทธิ (Net Profit): สร้างกำไรสุทธิ xxx ล้านบาท ภายในสิ้นปี","goal":"25000000.0","status":"Scaled","note":""},{"id":"kr_1026","text":"พัฒนา feature : Transaction เฟส 2 ต่อยอดจาก H1/2026","goal":"100.0","status":"New","note":""}]}]},{"name":"WxTrade","subtitle":"","h1Objectives":[{"id":"obj_110","title":"การพัฒนาผลิตภัณฑ์ครบวงจร \n(Total Solution Development)","krs":[{"id":"kr_1027","text":"Core Features : พัฒนาฟีเจอร์หลัก (UI CRM, Responsive, Demo Site, Dark Mode ) + User& role Management  และระบบ (KYC, Risk Management, Payment Service) ที่ยังไม่เรียบร้อยจาก H2 2025 ให้บรรลุเป้าหมาย 100%","goal":"100.0","total":"62.27","progress":"62%"},{"id":"kr_1029","text":"Innovation Features : พัฒนาโมดูล Mobile App: Trading Platform (Flutter) ให้มีความสมบูรณ์อย่างน้อย 50-70%","goal":"100.0","total":"72.24","progress":"72%"},{"id":"kr_1031","text":"Site Readiness: อัปเดตข้อมูลและเนื้อหาบน Wxtrade.com ให้พร้อมสำหรับการขาย 100%","goal":"100.0","total":"0.0","progress":"0%"}]},{"id":"obj_112","title":"การเปลี่ยนจาก \"Awareness\" สู่ \"Lead\"","krs":[{"id":"kr_1033","text":"B2B Campaign : เปิดตัวและดำเนินการแคมเปญ B2B Marketing ที่มุ่งเน้นการหาลูกค้าโดยตรงและสร้าง Marketing Qualified Leads 30% รายการ (SEO , SEM , Event , e-book) เป้าหมายคือ 35 User","goal":"35.0","total":"0.0","progress":"0%"},{"id":"kr_1035","text":"Brand Authority : ยกระดับ Brand Awareness โดยเน้นการรับรู้ที่มากขึ้น 1,000% เทียบ H2 2025\n- 1.LinkedIn (baseline=4,859 impression)","goal":"48590.0","total":"3818.0","progress":"22%"},{"id":"kr_1037","text":"Brand Authority : ยกระดับ Brand Awareness โดยเน้นการรับรู้ที่มากขึ้น 1,000% เทียบ H2 2025\n- 2.Website WxTrade (Web=1,625 users)","goal":"16250.0","total":"401.0","progress":"9%"},{"id":"kr_1039","text":"สร้างความน่าเชื่อถือจากภายนอก (Off-Page SEO) ไปทำให้ เว็บไซต์ดังๆ ที่น่าเชื่อถือ (Blogs หรือ Influencer) จำนวน 15 เว็บ เขียน \"รีวิว\" หรือ \"แนะนำ\" Wxtrade โดยการรีวิวเหล่านี้ต้องมุ่งเน้นคีย์เวิร์ด (\"White label forex broker\", \"CRM for Broker\", \"Trading platform software , CFD Trading platform \") ***ถ้าให้ดี website เหล่านั้นมี Domain Rating ที่ดี 30-40+","goal":"15.0","total":"11.0","progress":"73%"}]},{"id":"obj_114","title":"ประสิทธิภาพทางการเงิน (Financial Performance)","krs":[{"id":"kr_1041","text":"First Customer: ปิดการขายลูกค้า B2B รายแรกให้สำเร็จ 2 ราย (CRM , Back Office)","goal":"2.0","total":"0.0","progress":"0%"},{"id":"kr_1043","text":"พัฒนาแคมเปญที่มุ่งเน้นการ \"ลงทะเบียนรับ Demo\" (Book a Demo) จำนวน 15 Book a Demo","goal":"15.0","total":"0.0","progress":"0%"}]}],"h2Objectives":[{"id":"obj_111","title":"การพัฒนาผลิตภัณฑ์ครบวงจร \n(Total Solution Development)","krs":[{"id":"kr_1028","text":"Core Features : พัฒนาฟีเจอร์หลัก (UI CRM, Responsive, Demo Site, Dark Mode ) + User& role Management  และระบบ (KYC, Risk Management, Payment Service) 100%","goal":"1.0","status":"Continued","note":""},{"id":"kr_1030","text":"Innovation Features : พัฒนาโมดูล IB Program, Affiliates Program และ Trading Platform (Flutter) ให้มีความสมบูรณ์","goal":"0.8","status":"Continued","note":""},{"id":"kr_1032","text":"Site Readiness: อัปเดตข้อมูลและเนื้อหาบน Wxtrade.com ให้พร้อมสำหรับการขาย 100%","goal":"1.0","status":"Continued","note":""}]},{"id":"obj_113","title":"การเปลี่ยนจาก \"Awareness\" สู่ \"Lead\"","krs":[{"id":"kr_1034","text":"B2B Campaign : เปิดตัวและดำเนินการแคมเปญ B2B Marketing ที่มุ่งเน้นการหาลูกค้าโดยตรงและสร้าง Marketing Qualified Leads 30% รายการ (SEO , SEM , Event , e-book) เป้าหมายคือ XX User","goal":"XX user","status":"Scaled","note":""},{"id":"kr_1036","text":"Brand Authority : ยกระดับ Brand Awareness โดยเน้นการรับรู้ที่มากขึ้น 80% เทียบ H1/2026\n- 1.LinkedIn (baseline= ประมาณ 4,000 impression)","goal":"0.8","status":"Scaled","note":""},{"id":"kr_1038","text":"Brand Authority : ยกระดับ Brand Awareness โดยเน้นการรับรู้ที่มากขึ้น 80% เทียบ H1/2026\n- 2.Website WxTrade (Web = ประมาณ 400 users)","goal":"0.8","status":"Scaled","note":""},{"id":"kr_1040","text":"Off-Page SEO โดยให้เว็บไซต์ที่มี DR 30-50+ เขียนรีวิวให้ จำนวน 25 เว็บไซต์ (+66% จาก H1/2026) **Keyword : กำหนดอีกครั้ง**","goal":"25 websites","status":"Scaled","note":""}]},{"id":"obj_115","title":"ประสิทธิภาพทางการเงิน (Financial Performance)","krs":[{"id":"kr_1042","text":"First Customer: ปิดการขายลูกค้า B2B ให้สำเร็จ 4 ราย (CRM , Back Office) ใน H2/2026","goal":"4.0","status":"Scaled","note":""},{"id":"kr_1044","text":"พัฒนาแคมเปญที่มุ่งเน้นการ \"ลงทะเบียนรับ Demo\" (Book a Demo) จำนวน 15 Book a Demo","goal":"XX demo","status":"Continued","note":""},{"id":"kr_1045","text":"เพิ่มการมองเห็นแบรนด์บน AI Search (GEO) - AI Brand Mention Rate ≥10%, AI Share of Voice ≥5%, AI Referral Traffic Growth ≥30% MoM","goal":"XX %","status":"New","note":""}]}]},{"name":"Trust finance","subtitle":"","h1Objectives":[{"id":"obj_116","title":"O1 เป็นแพลตฟอร์มรีวิวการเงินที่น่าเชื่อถือที่สุดในเอเชียตะวันออกเฉียงใต้","krs":[{"id":"kr_1046","text":"จำนวนรีวิวสะสมบนแพลตฟอร์มถึง 130,000 รีวิว","goal":"130000.0","total":"118635.0","progress":"7%"},{"id":"kr_1048","text":"จำนวน Forex Company Profile ที่ติด SEO Top 5 ≥ 50 บริษัท","goal":"50.0","total":"26.0","progress":"52%"},{"id":"kr_1050","text":"Users บนแพลตฟอร์มถึง 100,000 คน","goal":"100000.0","total":"67738.0","progress":"19%"},{"id":"kr_1052","text":"Retention Rate ของ User","goal":"0.04","total":"0.0","progress":"0%"}]},{"id":"obj_118","title":"O2 สร้างการเติบโตของรายได้ B2B อย่างยั่งยืนและวัดผลได้","krs":[{"id":"kr_1054","text":"สร้างรายได้ Annual Recurring Revenue (ARR) 15 ล้านบาทต่อปี (7.5 ล้านบาท/Half)","goal":"7500000.0","total":"1032883.0","progress":"7%"},{"id":"kr_1056","text":"จำนวน Paid Business Clients ถึง 40 บริษัท (จากทุกแพ็กเกจ)","goal":"40.0","total":"0.0","progress":"10%"}]},{"id":"obj_120","title":"O3 รักษาความน่าเชื่อถือและความปลอดภัยของแพลตฟอร์ม","krs":[{"id":"kr_1058","text":"AI Fake Review Detection Accuracy ≥ 95% (วัดจาก manual audit)","goal":"95.0","total":"89.0","progress":"94%"},{"id":"kr_1060","text":"Branded Search Volume โต ≥ +150% YoY","goal":"1.5","total":"0.5318","progress":"53%"},{"id":"kr_1062","text":"วัดความเน่าเชื่อถือโดยที่ลูกค้าติด (brand widget) 40 รายการ","goal":"40.0","total":"0.0","progress":"0%"}]}],"h2Objectives":[{"id":"obj_117","title":"O1 เป็นแพลตฟอร์มรีวิวการเงินที่น่าเชื่อถือที่สุดในเอเชียตะวันออกเฉียงใต้","krs":[{"id":"kr_1047","text":"จำนวนรีวิวสะสมบนแพลตฟอร์มถึง 130,000 รีวิว","goal":"130000.0","status":"Continued","note":""},{"id":"kr_1049","text":"จำนวน Forex Company Profile ที่ติด SEO Top 5 ≥ 50 บริษัท","goal":"50.0","status":"Continued","note":""},{"id":"kr_1051","text":"Users บนแพลตฟอร์มถึง 100,000 คน","goal":"100000.0","status":"Continued","note":""},{"id":"kr_1053","text":"Retention Rate ของ User","goal":"0.04","status":"Continued","note":""}]},{"id":"obj_119","title":"O2 สร้างการเติบโตของรายได้ B2B อย่างยั่งยืนและวัดผลได้","krs":[{"id":"kr_1055","text":"สร้างรายได้ Annual Recurring Revenue (ARR) 15 ล้านบาทต่อปี (7.5 ล้านบาท/Half)","goal":"15000000.0","status":"Continued","note":""},{"id":"kr_1057","text":"จำนวน Paid Business Clients ถึง 40 บริษัท (จากทุกแพ็กเกจ)","goal":"40.0","status":"Continued","note":""}]},{"id":"obj_121","title":"O3 รักษาความน่าเชื่อถือและความปลอดภัยของแพลตฟอร์ม","krs":[{"id":"kr_1059","text":"AI Fake Review Detection Accuracy ≥ 95% (วัดจาก manual audit)","goal":"95.0","status":"Continued","note":""},{"id":"kr_1061","text":"Branded Search Volume โต ≥ +150% YoY","goal":"1.5","status":"Continued","note":""},{"id":"kr_1063","text":"วัดความเน่าเชื่อถือโดยที่ลูกค้าติด (brand widget) 40 รายการ","goal":"40.0","status":"Continued","note":""}]}]},{"name":"Monterya","subtitle":"","h1Objectives":[{"id":"obj_122","title":"Complete game balance","krs":[{"id":"kr_1064","text":"KR01: Core Feature Success Rate","goal":"70.0","total":"0.0","progress":"0%"},{"id":"kr_1066","text":"KR02 : Design Accuracy","goal":"100.0","total":"0.0","progress":"0%"}]},{"id":"obj_124","title":"Complete game visual","krs":[{"id":"kr_1068","text":"KR03 : Complete Game Level","goal":"18.0","total":"21.93","progress":"22%"},{"id":"kr_1070","text":"KR04 : Complete Game Character","goal":"70.0","total":"32.76","progress":"33%"}]},{"id":"obj_126","title":"Additional Game & Market Feature","krs":[{"id":"kr_1072","text":"KR05 : Feature Completion","goal":"100.0","total":"33.0","progress":"33%"},{"id":"kr_1074","text":"KR06 : Feature Conversion","goal":"70.0","total":"0.0","progress":"0%"}]},{"id":"obj_128","title":"Game Performance","krs":[{"id":"kr_1076","text":"KR07 : Performance Improvement","goal":"80.0","total":"11.72","progress":"12%"},{"id":"kr_1078","text":"KR08 : Game Stability","goal":"50.0","total":"0.0","progress":"0%"},{"id":"kr_1080","text":"KR09 : Platform Coverage","goal":"100.0","total":"0.0","progress":"0%"}]},{"id":"obj_130","title":"Player Experiance Improvement","krs":[{"id":"kr_1082","text":"KR10: Player Progression Rate","goal":"50.0","total":"0.0","progress":"0%"},{"id":"kr_1084","text":"KR11: Game Play Quality","goal":"80.0","total":"0.0","progress":"0%"}]}],"h2Objectives":[{"id":"obj_123","title":"Complete game balance","krs":[{"id":"kr_1065","text":"KR01: Core Feature Success Rate","goal":"70.0","status":"Continued","note":""},{"id":"kr_1067","text":"KR02 : Design Accuracy","goal":"100.0","status":"Continued","note":""}]},{"id":"obj_125","title":"Complete game visual","krs":[{"id":"kr_1069","text":"KR03 : Complete Game Level","goal":"18.0","status":"Continued","note":""},{"id":"kr_1071","text":"KR04 : Complete Game Character","goal":"70.0","status":"Continued","note":""}]},{"id":"obj_127","title":"Additional Game & Market Feature","krs":[{"id":"kr_1073","text":"KR05 : Feature Completion","goal":"100.0","status":"Continued","note":""},{"id":"kr_1075","text":"KR06 : Feature Conversion","goal":"70.0","status":"Continued","note":""}]},{"id":"obj_129","title":"Game Performance","krs":[{"id":"kr_1077","text":"KR07 : Performance Improvement","goal":"80.0","status":"Continued","note":""},{"id":"kr_1079","text":"KR08 : Game Stability","goal":"50.0","status":"Continued","note":""},{"id":"kr_1081","text":"KR09 : Platform Coverage","goal":"100.0","status":"Continued","note":""}]},{"id":"obj_131","title":"Player Experiance Improvement","krs":[{"id":"kr_1083","text":"KR10: Player Progression Rate","goal":"50.0","status":"Continued","note":""},{"id":"kr_1085","text":"KR11: Game Play Quality","goal":"80.0","status":"Continued","note":""}]}]},{"name":"HR","subtitle":"","h1Objectives":[{"id":"obj_132","title":"ดึงดูด สรรหา และสร้างประสบการณ์ที่ดีตั้งแต่วันแรก","krs":[{"id":"kr_1086","text":"คะแนน Candidate Satisfaction Score (CSAT) ตลอดกระบวนการสรรหา ไม่ต่ำกว่า 90% เพื่อสะท้อนว่าผู้สมัครสัมผัสได้ถึงวิถีของ IUX ตั้งแต่ยังไม่ได้เริ่มงาน","goal":"≥ 90%","total":"","progress":""},{"id":"kr_1088","text":"ลดอัตรา Early Turnover (ลาออกภายใน 119 วัน) ให้เหลือต่ำกว่า 5% เพื่อยืนยันว่าการคัดเลือกสามารถหาคนที่ 'อยู่รอดและเติบโต' ในสภาพแวดล้อมของบริษัทได้จริง","goal":"< 5%","total":"","progress":""},{"id":"kr_1090","text":"ลดอัตรา Early Turnover (ลาออกภายใน 90 วัน) ให้เหลือต่ำกว่า 5% เพื่อยืนยันว่าการคัดเลือกสามารถหาคนที่ 'อยู่รอดและเติบโต' ในสภาพแวดล้อมของบริษัทได้จริง","goal":"< 5%","total":"","progress":""},{"id":"kr_1092","text":"คะแนน Employee Satisfaction (eNPS) ในช่วง Probation สูงกว่า 85% เพื่อยืนยันว่าพนักงานสัมผัสถึงวัฒนธรรมองค์กรได้อย่างชัดเจน","goal":"≥ 85%","total":"","progress":""},{"id":"kr_1094","text":"พนักงานใหม่ (100%) ทุกคนมี Individual Development Plan (IDP) ที่สอดคล้องกับเป้าหมายทีมภายใน 30 วันแรก เพื่อสร้างความรู้สึกมีเป้าหมาย (Meaningful Growth)","goal":"100% / 30 วัน","total":"","progress":""}]},{"id":"obj_134","title":"พัฒนาคน ดูแลสุขภาพใจ และสร้างวัฒนธรรมองค์กรที่แข็งแกร่ง","krs":[{"id":"kr_1096","text":"พนักงานมากกว่า 80% รายงานว่ามี 'Mental Energy' (พลังงานทางใจ) อยู่ในระดับสูงเพียงพอที่จะนำเสนอไอเดียใหม่ๆ ผ่านการทำ QWL Survey รายไตรมาส","goal":"≥ 80% / Quarter","total":"","progress":""},{"id":"kr_1098","text":"พนักงาน 50% มี Personalized Learning Path ที่สอดคล้องกับทักษะแห่งอนาคตของ FinTech (เช่น AI, Data Analytics, Agile) ภายใน H1","goal":"50% ใน H1","total":"","progress":""},{"id":"kr_1100","text":"คะแนนความพึงพอใจต่อ 'Growth Experience' จากพนักงานสูงกว่า 4.5/5.0 โดยพนักงานรู้สึกว่าองค์กรเป็นพื้นที่แห่งการพัฒนาตนเอง","goal":"≥ 4.5/5.0","total":"","progress":""},{"id":"kr_1102","text":"สร้างระบบ 'Knowledge Sharing Culture' โดยมีจำนวนชั่วโมงการแบ่งปันความรู้ระหว่างทีม (Cross-team sharing) ไม่น้อยกว่า 1 ครั้งต่อ 2 เดือน","goal":"≥ 1 ครั้ง/2 เดือน","total":"","progress":""},{"id":"kr_1104","text":"Zero Unresolved Internal Conflict — ไม่มีเรื่องร้องเรียนที่ค้างเกิน 2 สัปดาห์ (Employee Relations Case Management)","goal":"0 case ค้าง > 2 สัปดาห์","total":"","progress":""}]},{"id":"obj_136","title":"ความถูกต้อง รวดเร็ว ครบถ้วน และไม่มีกรณี lapse ทางกฎหมาย","krs":[{"id":"kr_1106","text":"HR Document และ Operation ทุกประเภท (หนังสือรับรอง, สลิปเงินเดือน,ประกัน, EAP, สุขภาพ ฯลฯ) ออกได้ตาม SLA โดยมี Completion Rate & Accuracy 100%","goal":"100% ตาม SLA","total":"","progress":""},{"id":"kr_1108","text":"Visa และ Work Permit ของพนักงานต่างชาติทุกคนถูก renew และ submit ก่อน expiry date อย่างน้อย 30 วัน โดยไม่มีกรณี lapse แม้แต่รายเดียว","goal":"0 lapse / ≥ 30 วัน","total":"","progress":""},{"id":"kr_1110","text":"ผ่าน Compliance Audit 100% กับหน่วยงานรัฐบาล (กรมแรงงาน, ประกันสังคม ฯลฯ)","goal":"100.0","total":"","progress":""}]},{"id":"obj_138","title":"ยกระดับ HR ด้วย technology, automation และ data insight","krs":[{"id":"kr_1112","text":"100% ของข้อมูลการสรรหาถูกบันทึกและวิเคราะห์ผ่าน Applicant Tracking System (ATS) เพื่อนำมาใช้คาดการณ์แหล่งที่มาของ Talent ที่มีคุณภาพที่สุด (Data-Driven Sourcing)","goal":"100%","total":"","progress":""},{"id":"kr_1114","text":"ระบบ Digital Onboarding Platform มีอัตราการใช้งาน (Adoption Rate) 90% โดยมีคะแนนความพึงพอใจต่อความง่ายในการใช้งาน (User Experience) ไม่ต่ำกว่า 4.5/5.0","goal":"≥ 90% / UX ≥ 4.5","total":"","progress":""},{"id":"kr_1116","text":"ลดเวลาที่ใช้ในกระบวนการ HR Operations (เช่น การลางาน, การเบิกจ่าย, การทำสัญญา) มีอัตราการใช้งาน (Adoption Rate) 90% ผ่านการทำ Automation และ Self-service Platforms","goal":"≥ 90% adoption","total":"","progress":""},{"id":"kr_1118","text":"อัตราความถูกต้องของข้อมูลพนักงาน (Data Accuracy) เพิ่มขึ้นเป็น 100% จากการใช้ระบบบันทึกข้อมูลแบบรวมศูนย์ (Single Source of Truth) เพื่อลดเวลาในการตรวจสอบและแก้ไขงานซ้ำซ้อน","goal":"100% (SSOT)","total":"","progress":""}]}],"h2Objectives":[{"id":"obj_133","title":"ดึงดูด สรรหา และสร้างประสบการณ์ที่ดีตั้งแต่วันแรก","krs":[{"id":"kr_1087","text":"คะแนน Candidate Satisfaction Score (CSAT) ตลอดกระบวนการสรรหา ไม่ต่ำกว่า 90% เพื่อสะท้อนว่าผู้สมัครสัมผัสได้ถึงวิถีของ IUX ตั้งแต่ยังไม่ได้เริ่มงาน","goal":"≥ 90%","status":"Continued","note":""},{"id":"kr_1089","text":"ลดอัตรา Early Turnover (ลาออกภายใน 119 วัน) ให้เหลือต่ำกว่า 5% เพื่อยืนยันว่าการคัดเลือกสามารถหาคนที่ 'อยู่รอดและเติบโต' ในสภาพแวดล้อมของบริษัทได้จริง","goal":"< 5%","status":"Continued","note":""},{"id":"kr_1091","text":"ลดอัตรา Early Turnover (ลาออกภายใน 90 วัน) ให้เหลือต่ำกว่า 5% เพื่อยืนยันว่าการคัดเลือกสามารถหาคนที่ 'อยู่รอดและเติบโต' ในสภาพแวดล้อมของบริษัทได้จริง","goal":"< 5%","status":"Continued","note":""},{"id":"kr_1093","text":"คะแนน Employee Satisfaction (eNPS) ในช่วง Probation สูงกว่า 85% เพื่อยืนยันว่าพนักงานสัมผัสถึงวัฒนธรรมองค์กรได้อย่างชัดเจน","goal":"≥ 85%","status":"Continued","note":""},{"id":"kr_1095","text":"พนักงานใหม่ (100%) ทุกคนมี Individual Development Plan (IDP) ที่สอดคล้องกับเป้าหมายทีมภายใน 30 วันแรก เพื่อสร้างความรู้สึกมีเป้าหมาย (Meaningful Growth)","goal":"100% / 30 วัน","status":"Continued","note":""}]},{"id":"obj_135","title":"พัฒนาคน ดูแลสุขภาพใจ และสร้างวัฒนธรรมองค์กรที่แข็งแกร่ง","krs":[{"id":"kr_1097","text":"พนักงานมากกว่า 80% รายงานว่ามี 'Mental Energy' (พลังงานทางใจ) อยู่ในระดับสูงเพียงพอที่จะนำเสนอไอเดียใหม่ๆ ผ่านการทำ QWL Survey รายไตรมาส","goal":"≥ 80% / Quarter","status":"Continued","note":""},{"id":"kr_1099","text":"พนักงาน 50% มี Personalized Learning Path ที่สอดคล้องกับทักษะแห่งอนาคตของ FinTech (เช่น AI, Data Analytics, Agile) ภายใน H1","goal":"50% ใน H1","status":"Continued","note":""},{"id":"kr_1101","text":"คะแนนความพึงพอใจต่อ 'Growth Experience' จากพนักงานสูงกว่า 4.5/5.0 โดยพนักงานรู้สึกว่าองค์กรเป็นพื้นที่แห่งการพัฒนาตนเอง","goal":"≥ 4.5/5.0","status":"Continued","note":""},{"id":"kr_1103","text":"สร้างระบบ 'Knowledge Sharing Culture' โดยมีจำนวนชั่วโมงการแบ่งปันความรู้ระหว่างทีม (Cross-team sharing) ไม่น้อยกว่า 1 ครั้งต่อ 2 เดือน","goal":"≥ 1 ครั้ง/2 เดือน","status":"Continued","note":""},{"id":"kr_1105","text":"Zero Unresolved Internal Conflict — ไม่มีเรื่องร้องเรียนที่ค้างเกิน 2 สัปดาห์ (Employee Relations Case Management)","goal":"0 case ค้าง > 2 สัปดาห์","status":"Continued","note":""}]},{"id":"obj_137","title":"ความถูกต้อง รวดเร็ว ครบถ้วน และไม่มีกรณี lapse ทางกฎหมาย","krs":[{"id":"kr_1107","text":"HR Document และ Operation ทุกประเภท (หนังสือรับรอง, สลิปเงินเดือน,ประกัน, EAP, สุขภาพ ฯลฯ) ออกได้ตาม SLA โดยมี Completion Rate & Accuracy 100%","goal":"100% ตาม SLA","status":"Continued","note":""},{"id":"kr_1109","text":"Visa และ Work Permit ของพนักงานต่างชาติทุกคนถูก renew และ submit ก่อน expiry date อย่างน้อย 30 วัน โดยไม่มีกรณี lapse แม้แต่รายเดียว","goal":"0 lapse / ≥ 30 วัน","status":"Continued","note":""},{"id":"kr_1111","text":"ผ่าน Compliance Audit 100% กับหน่วยงานรัฐบาล (กรมแรงงาน, ประกันสังคม ฯลฯ)","goal":"100.0","status":"Continued","note":""}]},{"id":"obj_139","title":"ยกระดับ HR ด้วย technology, automation และ data insight","krs":[{"id":"kr_1113","text":"100% ของข้อมูลการสรรหาถูกบันทึกและวิเคราะห์ผ่าน Applicant Tracking System (ATS) เพื่อนำมาใช้คาดการณ์แหล่งที่มาของ Talent ที่มีคุณภาพที่สุด (Data-Driven Sourcing)","goal":"100%","status":"Continued","note":""},{"id":"kr_1115","text":"ระบบ Digital Onboarding Platform มีอัตราการใช้งาน (Adoption Rate) 90% โดยมีคะแนนความพึงพอใจต่อความง่ายในการใช้งาน (User Experience) ไม่ต่ำกว่า 4.5/5.0","goal":"≥ 90% / UX ≥ 4.5","status":"Continued","note":""},{"id":"kr_1117","text":"ลดเวลาที่ใช้ในกระบวนการ HR Operations (เช่น การลางาน, การเบิกจ่าย, การทำสัญญา) มีอัตราการใช้งาน (Adoption Rate) 90% ผ่านการทำ Automation และ Self-service Platforms","goal":"≥ 90% adoption","status":"Continued","note":""},{"id":"kr_1119","text":"อัตราความถูกต้องของข้อมูลพนักงาน (Data Accuracy) เพิ่มขึ้นเป็น 100% จากการใช้ระบบบันทึกข้อมูลแบบรวมศูนย์ (Single Source of Truth) เพื่อลดเวลาในการตรวจสอบและแก้ไขงานซ้ำซ้อน","goal":"100% (SSOT)","status":"Continued","note":""}]}]},{"name":"Financial and Account","subtitle":"","h1Objectives":[{"id":"obj_140","title":"Accuracy","krs":[{"id":"kr_1120","text":"97% Accuracy rate ของการตรวจสอบและรายงานทางบัญชีที่ผู้บริหารกำหนด/รับได้","goal":"97.0","total":"99.81","progress":"100%"}]},{"id":"obj_142","title":"Error จำนวนเงิน","krs":[{"id":"kr_1122","text":"มูลค่าความผิดพลาดในแต่ละ Function team ถูกต้อง/ผิดพลาด ที่ผู้บริหารกำหนด/รับได้ ไม่เกิน 0.1% ของรายได้","goal":"0.1","total":"0.0","progress":"100%"}]},{"id":"obj_144","title":"Error Data","krs":[{"id":"kr_1124","text":"รักษาอัตราข้อผิดพลาดของข้อมูล (Error Rate) ให้ไม่ต่ำกว่า 98% ตามที่ผู้บริหารรับได้","goal":"98.0","total":"99.77","progress":"100%"}]},{"id":"obj_146","title":"On-time","krs":[{"id":"kr_1126","text":"Check Process before due date for CEO ก่อนชำระ 2 วันทำการ (ไม่นับวันหยุด) รวมวันที่ชำระ","goal":"95.0","total":"99.0","progress":"100%"}]},{"id":"obj_148","title":"Satisfaction and Complaint","krs":[{"id":"kr_1128","text":"CEO Satisfactions ของผู้บริหาร และการบริหารงานได้อย่างมีประสิทธิภาพ","goal":"90.0","total":"50.0","progress":"80%"}]}],"h2Objectives":[{"id":"obj_141","title":"Accuracy","krs":[{"id":"kr_1121","text":"97% Accuracy rate ของการตรวจสอบและรายงานทางบัญชีที่ผู้บริหารกำหนด/รับได้","goal":"97.0","status":"Continued","note":""}]},{"id":"obj_143","title":"Error จำนวนเงิน","krs":[{"id":"kr_1123","text":"มูลค่าความผิดพลาดในแต่ละ Function team ถูกต้อง/ผิดพลาด ที่ผู้บริหารกำหนด/รับได้ ไม่เกิน 0.1% ของรายได้","goal":"0.1","status":"Continued","note":""}]},{"id":"obj_145","title":"Error Data","krs":[{"id":"kr_1125","text":"รักษาอัตราข้อผิดพลาดของข้อมูล (Error Rate) ให้ไม่ต่ำกว่า 98% ตามที่ผู้บริหารรับได้","goal":"98.0","status":"Continued","note":""}]},{"id":"obj_147","title":"On-time","krs":[{"id":"kr_1127","text":"Check Process before due date for CEO ก่อนชำระ 2 วันทำการ (ไม่นับวันหยุด) รวมวันที่ชำระ","goal":"95.0","status":"Continued","note":""}]},{"id":"obj_149","title":"Satisfaction and Complaint","krs":[{"id":"kr_1129","text":"CEO Satisfactions ของผู้บริหาร และการบริหารงานได้อย่างมีประสิทธิภาพ","goal":"90.0","status":"Continued","note":""}]}]},{"name":"Legal","subtitle":"","h1Objectives":[{"id":"obj_150","title":"OKR 1: Strategic & Financial Risk (ความเสี่ยงเชิงกลยุทธ์และการเงิน)","krs":[{"id":"kr_1130","text":"ข้อพิพาทที่เกิดขึ้นไม่เกิน 30 ล้านบาท ทั้งปี","goal":"30000000.0","total":"3919440.0","progress":"100%"},{"id":"kr_1132","text":"ข้อพิพาทที่เกิดขึ้นไม่เกินอัตราส่วน 1 ใน 3 ของมูลค่า M&A (บาท)","goal":"33.0","total":"0.0","progress":"100%"}]},{"id":"obj_152","title":"OKR 2: Litigation & Process Management (การจัดการคดีและกระบวนการ)","krs":[{"id":"kr_1134","text":"จำนวนข้อพิพาทที่เกิดขึ้นไม่เกิน 3 ครั้ง/Half (หรือไม่เกิน 6 ครั้ง/ปี)","goal":"3.0","total":"1.0","progress":"100%"},{"id":"kr_1136","text":"การฟ้องร้องสำเร็จหรือ Recover ความเสียหายเดิมได้ จากข้อพิพาทที่เกิดขึ้น","goal":"","total":"","progress":""},{"id":"kr_1138","text":"จำนวนการยื่นฟ้อง 100%","goal":"100.0","total":"68.0","progress":"68%"},{"id":"kr_1140","text":"มูลค่าจากการฟ้องร้อง สามารถ recover เงินคืนได้ 70 % จากมูลค่าความเสียหายรวมกับค่าดำเนินการฟ้องร้อง","goal":"70.0","total":"0.0","progress":"0%"}]},{"id":"obj_154","title":"OKR 3: Compliance & Culture (การกำกับดูแลและวัฒนธรรมองค์กร)","krs":[{"id":"kr_1142","text":"จำนวนข้อพิพาทที่มีต้นเหตุมาจากการลักลอบทำสัญญาโดยไม่ผ่านการรีวิวจากทีม Legal ไม่เกิน 5 ครั้ง/ปี","goal":"5.0","total":"0.0","progress":"100%"}]},{"id":"obj_156","title":"OKR 4: Service Excellence & Efficiency (คุณภาพการบริการและประสิทธิภาพ)","krs":[{"id":"kr_1144","text":"Received 90% satisfaction from using legal services","goal":"90.0","total":"72.0","progress":"80%"},{"id":"kr_1146","text":"Delivered tasks at least 30% ahead of the scheduled SLA","goal":"100.0","total":"81.58","progress":"95%"}]}],"h2Objectives":[{"id":"obj_151","title":"OKR 1: Strategic & Financial Risk (ความเสี่ยงเชิงกลยุทธ์และการเงิน)","krs":[{"id":"kr_1131","text":"ข้อพิพาทที่เกิดขึ้นไม่เกิน 30 ล้านบาท ทั้งปี","goal":"30000000.0","status":"Continued","note":""},{"id":"kr_1133","text":"ข้อพิพาทที่เกิดขึ้นไม่เกินอัตราส่วน 1 ใน 3 ของมูลค่า M&A (บาท)","goal":"33.0","status":"Continued","note":""}]},{"id":"obj_153","title":"OKR 2: Litigation & Process Management (การจัดการคดีและกระบวนการ)","krs":[{"id":"kr_1135","text":"จำนวนข้อพิพาทที่เกิดขึ้นไม่เกิน 3 ครั้ง/Half (หรือไม่เกิน 6 ครั้ง/ปี)","goal":"3.0","status":"Continued","note":""},{"id":"kr_1137","text":"การฟ้องร้องสำเร็จหรือ Recover ความเสียหายเดิมได้ จากข้อพิพาทที่เกิดขึ้น","goal":"","status":"Continued","note":""},{"id":"kr_1139","text":"จำนวนการยื่นฟ้อง 100%","goal":"100.0","status":"Continued","note":""},{"id":"kr_1141","text":"มูลค่าจากการฟ้องร้อง สามารถ recover เงินคืนได้ 70 % จากมูลค่าความเสียหายรวมกับค่าดำเนินการฟ้องร้อง","goal":"70.0","status":"Continued","note":""}]},{"id":"obj_155","title":"OKR 3: Compliance & Culture (การกำกับดูแลและวัฒนธรรมองค์กร)","krs":[{"id":"kr_1143","text":"จำนวนข้อพิพาทที่มีต้นเหตุมาจากการลักลอบทำสัญญาโดยไม่ผ่านการรีวิวจากทีม Legal ไม่เกิน 5 ครั้ง/ปี","goal":"5.0","status":"Continued","note":""}]},{"id":"obj_157","title":"OKR 4: Service Excellence & Efficiency (คุณภาพการบริการและประสิทธิภาพ)","krs":[{"id":"kr_1145","text":"Received 90% satisfaction from using legal services","goal":"90.0","status":"Continued","note":""},{"id":"kr_1147","text":"Delivered tasks at least 30% ahead of the scheduled SLA","goal":"100.0","status":"Continued","note":""}]}]},{"name":"Efficiency","subtitle":"","h1Objectives":[{"id":"obj_158","title":"การปรับปรุงอย่างต่อเนื่อง ลดค่าใช้จ่ายที่ไม่จำเป็นและสร้างรากฐานด้านวินัยการเงินทั่วทั้งองค์กร","krs":[{"id":"kr_1148","text":"จัดทำ \"รายงานสรุปค่าใช้จ่ายสิ้นเปลือง\" (Waste Report) จากการวิเคราะห์ข้อมูลย้อนหลัง 6 เดือนของ H2 2025 และนำเสนอแผนปฏิบัติการต่อ CEO ภายในเดือนแรก H1 2026 เพื่อปรับปรุง","goal":"100.0","total":"108.0","progress":"100%"},{"id":"kr_1150","text":"สร้างระบบเกณฑ์มาตรฐานควบคุมการใช้จ่าย อย่างน้อย 3 หมวดหลัก","goal":"100.0","total":"30.0","progress":"30%"},{"id":"kr_1152","text":"ตรวจสอบและยกเลิกสัญญาบริการ/Software ที่ไม่ได้ใช้งานหรือมี ROI ต่ำ คิดเป็นมูลค่ารวมที่ประหยัดได้อย่างน้อย ฿500,000 ต่อเดือน","goal":"500000.0","total":"358273.0","progress":"72%"},{"id":"kr_1154","text":"เป็นเจ้าภาพ จัดการอบรมครั้งสำคัญ สร้างรากฐานวินัยด้าน Efficiency โดยพนักงานในทุกสายงาน ต้องผ่านการทดสอบวัดความเข้าใจ ด้วยคะแนน >80%","goal":"100.0","total":"30.0","progress":"30%"}]},{"id":"obj_160","title":"ตัดสินใจลงทุนในโครงการใหม่ที่มีประสิทธิภาพและวัดผลได้","krs":[{"id":"kr_1156","text":"ประเมินความคุ้มค่าสำหรับทุกโครงการใหม่ที่มีมูลค่าเกิน 1 แสนบาทขึ้นไป และ โครงการที่ทางทีมมีความสนใจหรือโครงการที่มีการพิจารณาจากทีม Efficiency\nให้มีการใช้งาน 100% จำนวน 10 โครงการ และมีมูลค่ารวม 1,000,000 บาท","goal":"100.0","total":"82.0","progress":"82%"},{"id":"kr_1158","text":"ส่งมอบผลการพิจารณาโครงการตามเวลาที่กำหนด 100%","goal":"100.0","total":"99.0","progress":"98%"},{"id":"kr_1160","text":"ต่อยอดจาก H2 2025 วิเคราะห์ ROI ของ 3-5 ทีมหลักในบริษัท และนำเสนอ \"แผนเพิ่มประสิทธิภาพ\" (Performance Improvement Plan) ให้กับหัวหน้าทีมนั้นๆ","goal":"100.0","total":"40.0","progress":"40%"}]},{"id":"obj_162","title":"ปฏิรูปกระบวนการทำงานด้วย Automation เพื่อลดชั่วโมงการทำงานที่สูญเปล่าและเพิ่มความเร็วในการทำงานอย่างเป็นระบบ","krs":[{"id":"kr_1162","text":"เปิดตัว \"Efficiency Dashboard\" แบบ Real-time สร้างกระบวนการอัตโนมัติใหม่ อีก 10 กระบวนการ","goal":"30.0","total":"18.0","progress":"60%"},{"id":"kr_1164","text":"กำกับดูแลกระบวนการเดิมและกระบวนการให้ให้คงผลลัพธ์ ลดเวลาการทำงานได้ 400 ชม./เดือน","goal":"400.0","total":"1094.0","progress":"100%"},{"id":"kr_1166","text":"ลงหน้างานและทำการสำรวจ \"วัดความไร้ประสิทธิภาพ\" (Inefficiency Index) ทั่วทั้งองค์กร เพื่อหา 2 ปัญหาคอขวดที่ใหญ่ที่สุดและเริ่มวางแผนแก้ไขร่วมกับทีม","goal":"2.0","total":"8.0","progress":"100%"}]}],"h2Objectives":[{"id":"obj_159","title":"การปรับปรุงอย่างต่อเนื่อง ลดค่าใช้จ่ายที่ไม่จำเป็นและสร้างรากฐานด้านวินัยการเงินทั่วทั้งองค์กร","krs":[{"id":"kr_1149","text":"จัดทำ \"รายงานสรุปค่าใช้จ่ายสิ้นเปลือง\" (Waste Report) จากการวิเคราะห์ข้อมูลย้อนหลัง 6 เดือนของ H2 2025 และนำเสนอแผนปฏิบัติการต่อ CEO ภายในเดือนแรก H1 2026 เพื่อปรับปรุง","goal":"","status":"Continued","note":""},{"id":"kr_1151","text":"สร้างระบบเกณฑ์มาตรฐานควบคุมการใช้จ่าย อย่างน้อย 3 หมวดหลัก","goal":"","status":"Continued","note":""},{"id":"kr_1153","text":"ตรวจสอบและยกเลิกสัญญาบริการ/Software ที่ไม่ได้ใช้งานหรือมี ROI ต่ำ คิดเป็นมูลค่ารวมที่ประหยัดได้อย่างน้อย ฿500,000 ต่อเดือน","goal":"","status":"Continued","note":""},{"id":"kr_1155","text":"เป็นเจ้าภาพ จัดการอบรมครั้งสำคัญ สร้างรากฐานวินัยด้าน Efficiency โดยพนักงานในทุกสายงาน ต้องผ่านการทดสอบวัดความเข้าใจ ด้วยคะแนน >80%","goal":"","status":"Done","note":""}]},{"id":"obj_161","title":"ตัดสินใจลงทุนในโครงการใหม่ที่มีประสิทธิภาพและวัดผลได้","krs":[{"id":"kr_1157","text":"ประเมินความคุ้มค่าสำหรับทุกโครงการใหม่ที่มีมูลค่าเกิน 1 แสนบาทขึ้นไป และ โครงการที่ทางทีมมีความสนใจหรือโครงการที่มีการพิจารณาจากทีม Efficiency\nให้มีการใช้งาน 100% จำนวน 10 โครงการ และมีมูลค่ารวม 1,000,000 บาท","goal":"","status":"Scaled","note":""},{"id":"kr_1159","text":"ส่งมอบผลการพิจารณาโครงการตามเวลาที่กำหนด 100%","goal":"","status":"Continued","note":""},{"id":"kr_1161","text":"ต่อยอดจาก H2 2025 วิเคราะห์ ROI ของ 3-5 ทีมหลักในบริษัท และนำเสนอ \"แผนเพิ่มประสิทธิภาพ\" (Performance Improvement Plan) ให้กับหัวหน้าทีมนั้นๆ","goal":"","status":"Scaled","note":""}]},{"id":"obj_163","title":"ปฏิรูปกระบวนการทำงานด้วย Automation เพื่อลดชั่วโมงการทำงานที่สูญเปล่าและเพิ่มความเร็วในการทำงานอย่างเป็นระบบ","krs":[{"id":"kr_1163","text":"เปิดตัว \"Efficiency Dashboard\" แบบ Real-time สร้างกระบวนการอัตโนมัติใหม่ อีก 10 กระบวนการ","goal":"","status":"Scaled","note":""},{"id":"kr_1165","text":"กำกับดูแลกระบวนการเดิมและกระบวนการให้ให้คงผลลัพธ์ ลดเวลาการทำงานได้ 400 ชม./เดือน","goal":"","status":"Scaled","note":""},{"id":"kr_1167","text":"ลงหน้างานและทำการสำรวจ \"วัดความไร้ประสิทธิภาพ\" (Inefficiency Index) ทั่วทั้งองค์กร เพื่อหา 2 ปัญหาคอขวดที่ใหญ่ที่สุดและเริ่มวางแผนแก้ไขร่วมกับทีม","goal":"","status":"Scaled","note":""}]}]},{"name":"Opshub","subtitle":"","h1Objectives":[{"id":"obj_164","title":"การสร้างรากฐานองค์กรที่แข็งแกร่งเพื่อรองรับการขยายตัวสู่สากล","krs":[{"id":"kr_1168","text":"จัดทำบริษัทที่สมบูรณ์มากกว่า 80%  ประเทศเป้าหมายใหม่","goal":"80.0","total":"81.25","progress":"100%"},{"id":"kr_1170","text":"เสนอแผนการขยายธุรกิจต่อ CEO และได้รับการตัดสินใจ อย่างน้อย 80%  และได้รับคะแนนความเชื่อมั่น (Confidence Score) มากกว่า 90% เฉลี่ยรวมมากกว่า 80%","goal":"80.0","total":"0.0","progress":"0%"},{"id":"kr_1172","text":"80%  โครงการนอกเหนืองานหลักอื่นๆที่ดำเนินการสำเร็จโดยทีม","goal":"80.0","total":"56.7","progress":"93%"}]},{"id":"obj_166","title":"การขับเคลื่อนการเติบโตแบบก้าวกระโดดผ่านการลงทุนเชิงกลยุทธ์","krs":[{"id":"kr_1174","text":"สร้าง Deal Pipeline นำเสนอดีลสอดคล้องกับกลยุทธ์ ให้ Board  พิจารณาได้อย่างน้อย 2-3 ดีล ที่ได้รับการพิจารณาให้ดำเนินการต่อ (ทบจากปีที่แล้ว 3 ดีล)","goal":"6.0","total":"0.0","progress":"50%"},{"id":"kr_1176","text":"เจรจาและปิดดีล M&A หรือ JV  สำเร็จอย่างน้อย 60% ใน 2026  (ปี 2025 Goal อยู่ที่ 40%)","goal":"60.0","total":"60.3","progress":"100%"},{"id":"kr_1178","text":"บริษัททั้งหมดต้องมีผลดำเนินงาน Average OKR index มากกว่า 70% (ปี 2025 Goal อยู่ที่ 50%)","goal":"70.0","total":"53.2","progress":"76%"}]}],"h2Objectives":[{"id":"obj_165","title":"การสร้างรากฐานองค์กรที่แข็งแกร่งเพื่อรองรับการขยายตัวสู่สากล","krs":[{"id":"kr_1169","text":"จัดทำบริษัทที่สมบูรณ์มากกว่า 100%  ประเทศเป้าหมายใหม่","goal":"1.0","status":"Continued","note":""},{"id":"kr_1171","text":"เสนอแผนการขยายธุรกิจต่อ CEO และได้รับการตัดสินใจ อย่างน้อย 80%  และได้รับคะแนนความเชื่อมั่น (Confidence Score) มากกว่า 90% เฉลี่ยรวมมากกว่า 80%","goal":"0.8","status":"Continued","note":""},{"id":"kr_1173","text":"80%  โครงการนอกเหนืองานหลักอื่นๆที่ดำเนินการสำเร็จโดยทีม","goal":"0.8","status":"Continued","note":""}]},{"id":"obj_167","title":"การขับเคลื่อนการเติบโตแบบก้าวกระโดดผ่านการลงทุนเชิงกลยุทธ์","krs":[{"id":"kr_1175","text":"สร้าง Deal Pipeline นำเสนอดีลสอดคล้องกับกลยุทธ์ ให้ Board  พิจารณาได้อย่างน้อย 2-3 ดีล ที่ได้รับการพิจารณาให้ดำเนินการต่อ (ทบจากปีที่แล้ว 3 ดีล)","goal":"6.0","status":"Continued","note":""},{"id":"kr_1177","text":"เจรจาและปิดดีล M&A หรือ JV  สำเร็จอย่างน้อย 80% ใน 2026  (ปี 2025 Goal อยู่ที่ 40%)","goal":"0.8","status":"Continued","note":""},{"id":"kr_1179","text":"บริษัททั้งหมดต้องมีผลดำเนินงาน Average OKR index มากกว่า 70% (ปี 2025 Goal อยู่ที่ 50%)","goal":"0.7","status":"Continued","note":""}]}]},{"name":"Media","subtitle":"","h1Objectives":[{"id":"obj_168","title":"1. คุณภาพและความคิดสร้างสรรค์ (High-Quality & Creative)","krs":[{"id":"kr_1180","text":"ความพึงพอใจ (Stakeholder): ความพึงพอใจหลังส่งงาน ≥90% ใน 1st-half 2026","goal":"90.0","total":"98.29","progress":"100%"},{"id":"kr_1182","text":"ประสิทธิภาพ (Review): สื่อมีรีวิว จาก Account Manager ด้านความถูกต้องผ่านในรอบแรก ≥80% ใน 1st-half 2026","goal":"80.0","total":"100.0","progress":"100%"},{"id":"kr_1184","text":"คุณภาพ (Quality): สื่อทั้งหมดได้คะแนนคุณภาพด้านการผลิต ≥80% จาก Director ใน 1st-half 2026","goal":"80.0","total":"63.54","progress":"37%"},{"id":"kr_1186","text":"ความผิดพลาด (Error): Human Error (Internal) ที่ตรวจพบหลังปล่อยงาน ≤ 5 เคสต่อเดือน","goal":"5.0","total":"3.0","progress":"100%"}]},{"id":"obj_170","title":"2. ความเร็วและประสิทธิภาพด้วย AI (High-Velocity & AI Driven)","krs":[{"id":"kr_1188","text":"การใช้ AI (AI Adoption): \nใช้ AI กับงานที่สามารถใช้ AI ได้ (Tier 1) ≥55% ของงานทั้งหมด 1st-half 2026","goal":"55.0","total":"82.2","progress":"100%"},{"id":"kr_1190","text":"การใช้ AI (AI Adoption): \nใช้ AI กับงานที่มีโอกาสใช้ AI ได้ (Tier 2) ≥10% ของงานทั้งหมด 1st-half 2026","goal":"10.0","total":"63.57","progress":"100%"},{"id":"kr_1192","text":"การลดเวลา (Time Reduction): \nส่งมอบงานก่อนกำหนด ≥35% ใน 1st-half 2026","goal":"35.0","total":"32.04","progress":"100%"},{"id":"kr_1194","text":"การลดเวลา (Time Reduction): \nมีงาน overdue ≤10% ใน 1st-half 2026","goal":"10.0","total":"0.59","progress":"100%"},{"id":"kr_1196","text":"มาตรฐาน (Standardization): กำหนดมาตรฐานการส่งงาน (SLA) ของ Media Team ใน 1st-half 2026","goal":"100.0","total":"0.0","progress":"0%"}]},{"id":"obj_172","title":"3. การสนับสนุนที่วัดผลได้ (Measurable Support)","krs":[{"id":"kr_1198","text":"ความครอบคลุม (Coverage): มีการลงเนื้อหาอย่างสม่ำเสมอและทั่วถึงทุกแพลตฟอร์ม (IUX Global & IUX Regional pages) ≥80% ใน 1st-half 2026","goal":"80.0","total":"100.0","progress":"100%"}]}],"h2Objectives":[{"id":"obj_169","title":"1. คุณภาพและความคิดสร้างสรรค์ (High-Quality & Creative)","krs":[{"id":"kr_1181","text":"ความพึงพอใจ (Stakeholder): ความพึงพอใจหลังส่งงาน ≥90%","goal":"90.0","status":"Scaled","note":""},{"id":"kr_1183","text":"ประสิทธิภาพ (Review): สื่อมีรีวิว จาก Account Manager ด้านความถูกต้องผ่านในรอบแรก ≥85%","goal":"85.0","status":"Scaled","note":""},{"id":"kr_1185","text":"คุณภาพ (Quality): สื่อทั้งหมดได้คะแนนคุณภาพด้านการผลิต ≥90% จาก Director","goal":"90.0","status":"Scaled","note":""},{"id":"kr_1187","text":"ความผิดพลาด (Error): Human Error (Internal) ที่ตรวจพบหลังปล่อยงาน ≤ 2 เคสต่อเดือน","goal":"2.0","status":"Scaled","note":""}]},{"id":"obj_171","title":"2. ความเร็วและประสิทธิภาพด้วย AI (High-Velocity & AI Driven)","krs":[{"id":"kr_1189","text":"การใช้ AI (AI Adoption): \nใช้ AI กับงานที่สามารถใช้ AI ได้ (Tier 1) ≥55% ของงานทั้งหมด 1st-half 2026","goal":"95.0","status":"Scaled","note":""},{"id":"kr_1191","text":"การใช้ AI (AI Adoption): \nใช้ AI กับงานที่มีโอกาสใช้ AI ได้ (Tier 2) ≥10% ของงานทั้งหมด 1st-half 2026","goal":"80.0","status":"Scaled","note":""},{"id":"kr_1193","text":"การลดเวลา (Time Reduction): ส่งมอบงานก่อนกำหนด (early) ≥40%","goal":"40.0","status":"Scaled","note":""},{"id":"kr_1195","text":"การลดเวลา (Time Reduction): งานส่งมอบเกินกำหนด (overdue) ≤5%","goal":"5.0","status":"Scaled","note":""},{"id":"kr_1197","text":"อัตราการส่งมอบงานได้เร็วกว่า 10% เวลามาตรฐานที่ตกลงกันไว้ (SLA Adherence)","goal":"10.0","status":"New","note":""}]},{"id":"obj_173","title":"3. การสนับสนุนที่วัดผลได้ (Measurable Support)","krs":[{"id":"kr_1199","text":"ความครอบคลุม (Coverage): มีการลงเนื้อหาอย่างสม่ำเสมอและทั่วถึงทุกแพลตฟอร์ม 100%","goal":"100.0","status":"Scaled","note":""},{"id":"kr_1200","text":"(Woxa Studio): AI Cost per Usable Deliverable ≤ XX $","goal":"XX","status":"New","note":""}]}]},{"name":"GM","subtitle":"General Management","h1Objectives":[{"id":"obj_174","title":"ฝ่ายจัดซื้อ (Purchasing Team)","krs":[{"id":"kr_1201","text":"ความพร้อมของคลังวัสดุ (Stock Readiness Audit Rate)\nความต้องถูกต้อง ≥95% และออดิทครบทุกคลัง 100%/เดือน","goal":"95.0","total":"96.4","progress":"100%"},{"id":"kr_1203","text":"การส่งมอบสินค้า ได้ตามกำหนดเวลา SLA","goal":"100.0","total":"100.0","progress":"99%"},{"id":"kr_1205","text":"เตรียมพร้อมสำหรับพนักงานใหม่  (New Joiner Office Equipment Setup Completion Rate)","goal":"95.0","total":"100.0","progress":"100%"},{"id":"kr_1207","text":"การทำ Survey ในแต่ละ ไตรมาตรละ 1 ครั้ง (Survey Score)","goal":"90.0","total":"-","progress":"0%"}]},{"id":"obj_177","title":"ฝ่าย IT (Information Technology Team)","krs":[{"id":"kr_1209","text":"การพัฒนาระบบเบิกจ่าย Stock & ระบบสั่งน้ำบาริสต้า","goal":"100.0","total":"100.0","progress":"100%"},{"id":"kr_1211","text":"การตอบสนองงานซ่อม IT (First Respond 4h (Previously 24 h))\nทุก Ticket ต้องตอบกลับภายใน 4 ชม. พร้อมระบุระยะเวลาแก้ไข","goal":"95.0","total":"100.0","progress":"100%"},{"id":"kr_1213","text":"complete งานตามระยะเวลา SLA ในการจัดการแจ้งซ่อม IT 95% (2 Criteria )","goal":"95.0","total":"100.0","progress":"100%"},{"id":"kr_1215","text":"เตรียมพร้อมสำหรับพนักงานใหม่  (New Joiner IT Equipment Setup Completion Rate)","goal":"95.0","total":"100.0","progress":"100%"},{"id":"kr_1216","text":"การทำ Preventive Maintenance (PM) และดูแลระบบโดยรวม","goal":"95.0","total":"100.0","progress":"100%"},{"id":"kr_1217","text":"การทำ Survey ในแต่ละ ไตรมาตรละ 1 ครั้ง (Survey Score)","goal":"90.0","total":"-","progress":"0%"}]},{"id":"obj_179","title":"ฝ่ายครัว (Kitchen Team)","krs":[{"id":"kr_1218","text":"Maintain ค่าอาหารต่อหัวอยู่ที่ หัวละ 60 บาท/หัว","goal":"60.0","total":"64.51","progress":"94%"},{"id":"kr_1219","text":"ความพร้อมของคลังวัตถุดิบ (Stock Readiness)","goal":"90.0","total":"94.3","progress":"100%"},{"id":"kr_1220","text":"การทำ Survey ในแต่ละเดือน (Survey Score)","goal":"90.0","total":"73.19","progress":"84%"}]},{"id":"obj_180","title":"ฝ่ายบาริสต้า (Barista Team)","krs":[{"id":"kr_1221","text":"เวลาเฉลี่ยในการเสิร์ฟเครื่องดื่ม ต้องเสริฟไม่เกิน 2.5นาที/แก้ว/เดือน","goal":"2.5","total":"0.0","progress":"0%"},{"id":"kr_1222","text":"การทำ Survey ในแต่ละเดือน (Survey Score)","goal":"95.0","total":"85.91","progress":"93%"}]},{"id":"obj_181","title":"ฝ่ายแม่บ้าน (Housekeeping Team)","krs":[{"id":"kr_1223","text":"การทำ PM งานแม่บ้าน (PM Plan & Audit)\nมีตาราง PM ทำความสะอาดเชิงลึกชัดเจน ตรวจสอบได้\n ทำงานตามรอบ ≥95%","goal":"95.0","total":"-","progress":"94%"},{"id":"kr_1224","text":"ความพร้อมของคลังแม่บ้าน (Stock Readiness)","goal":"90.0","total":"90.9","progress":"100%"},{"id":"kr_1225","text":"การทำ Survey ในแต่ละเดือน (Survey Score)","goal":"95.0","total":"76.09","progress":"81%"}]},{"id":"obj_182","title":"ฝ่ายช่าง (Maintenance Team)","krs":[{"id":"kr_1226","text":"การทำ Preventive Maintenance (PM) ระบบอาคาร","goal":"95.0","total":"-","progress":"100%"},{"id":"kr_1227","text":"ความรวดเร็วในการจัดการงานซ่อม (Repair Completion Rate)","goal":"90.0","total":"100.0","progress":"100%"},{"id":"kr_1228","text":"การทำ Survey ในแต่ละ ไตรมาตรละ 1 ครั้ง (Survey Score)","goal":"90.0","total":"-","progress":"0%"}]}],"h2Objectives":[{"id":"obj_175","title":"ทุกFunctionของทีมย่อยดำเนินงานได้ตามมาตรฐาน SLA ที่กำหนด","krs":[{"id":"kr_1202","text":"SLA Compliance รวม (Purchasing delivery + IT response + Maintenance repair)","goal":"1.0","status":"Continued","note":""},{"id":"kr_1204","text":"PM Completion Rate รวม (ช่าง + IT + แม่บ้าน)","goal":"0.95","status":"Continued","note":""}]},{"id":"obj_176","title":"ยกระดับคุณภาพบริการและความพึงพอใจ","krs":[{"id":"kr_1206","text":"Survey completion rate","goal":"1.0","status":"New","note":""},{"id":"kr_1208","text":"Employee satisfaction","goal":"0.95","status":"Continued","note":""},{"id":"kr_1210","text":"Barista serve time","goal":"2.5","status":"Continued","note":""}]},{"id":"obj_178","title":"ควบคุมต้นทุนและความพร้อมของทรัพยากร","krs":[{"id":"kr_1212","text":"Stock readiness","goal":"95.0","status":"Continued","note":""},{"id":"kr_1214","text":"Maintain ค่าอาหารต่อหัวอยู่ที่ หัวละ 60 บาท/หัว","goal":"60.0","status":"Continued","note":""}]}]},{"name":"WoxaLab","subtitle":"","h1Objectives":[{"id":"obj_183","title":"Objective 1: การพัฒนา IUX24 ให้ดีขึ้นอย่างต่อเนื่อง","krs":[{"id":"kr_1229","text":"พัฒนาและปรับปรุง IUX24 ต่อเนื่องและเสริม Innovation , Features ใหม่ๆ 80%","goal":"80.0","total":"78.57","progress":"98%"},{"id":"kr_1231","text":"ได้รับคะแนนความพึ่งพอใจจาก (Collab Team อื่นๆ , และ CEO) เกิน 80%","goal":"80.0","total":"0.0","progress":"0%"},{"id":"kr_1233","text":"มีการพัฒนา R&D การปรับปรุงประสบการณ์ผู้ใช้การวิจัยเพื่อให้เข้าถึงกลุ่มเป้าหมายที่คาดหวังโดยใช้หลักการของ Monopoly มา 1-2 อย่างใน IUX24 ซึ่งมั่นใจได้ว่ามีโอกาสพลิกเกมส์ได้เกิน 60% (ร่วมกับ CEO)","goal":"60.0","total":"66.67","progress":"83%"}]},{"id":"obj_185","title":"Objective 2: สนับสนุนและพัฒนาโครงการ Alphola \nซึ่งเป็นแพลตฟอร์มทางการเงินด้านข้อมูลทางการเงินวิจัยบริหารจัดการความเสี่ยงให้คำแนะนำการลงทุน","krs":[{"id":"kr_1235","text":"พัฒนาแพลตฟอร์มและ feature ให้เสร็จ และใช้ได้จริง 100% ใน phase แรก","goal":"100.0","total":"45.0","progress":"45%"},{"id":"kr_1237","text":"ผ่านการทดสอบ QA รับประกันคุณภาพ 70%","goal":"70.0","total":"45.0","progress":"52%"}]}],"h2Objectives":[{"id":"obj_184","title":"Objective 1: การพัฒนา IUX24 ให้ดีขึ้นอย่างต่อเนื่อง","krs":[{"id":"kr_1230","text":"[KR 1.1] พัฒนา Core Features ตาม H2 Roadmap ได้สำเร็จครบถ้วนตาม Scope","goal":"100% ตาม Scope","status":"Continued","note":""},{"id":"kr_1232","text":"[KR 1.2] ได้รับคะแนนความพึงพอใจในการทำงานร่วมกันและการสื่อสารจากทีมคอลแลบอื่นๆ และ CEO","goal":"≥ 85%","status":"Scaled","note":""},{"id":"kr_1234","text":"[KR 2.1] R&D ร่วมกับ CEO วิจัยเชิงลึกและสร้างระบบจำลองต้นแบบ (PoC) สำหรับนวัตกรรมใหม่ตามหลัก Monopoly เพื่อเป็นแผนกลยุทธ์","goal":"XX innovations","status":"Scaled","note":""}]},{"id":"obj_186","title":"Objective 2: สนับสนุนและพัฒนาโครงการ Alphola \nซึ่งเป็นแพลตฟอร์มทางการเงินด้านข้อมูลทางการเงินวิจัยบริหารจัดการความเสี่ยงให้คำแนะนำการลงทุน","krs":[{"id":"kr_1236","text":"[KR 2.2] 100% พัฒนาโปรเจคได้สำเร็จตาม Road Map ร่วมกับ Collaboration Teams เช่น Compliance, Risk Tech, Nexa, Woxa Studio","goal":"XX","status":"New","note":""},{"id":"kr_1238","text":"[KR 2.3] Monitor ความปลอดภัยอัตโนมัติ ป้องกันระบบล่ม ความเสถียรของระบบเว็บไซต์ IUX24 = uptime 98%","goal":"Uptime 98%","status":"New","note":""},{"id":"kr_1239","text":"[KR 2.4] X24 AI ให้ความถูกต้องของข้อมูลที่เสิร์ฟ,การเข้าถึงข้อมูล user ที่ถูกต้อง, ความต่อเนื่องในการใช้งาน AI (ไม่เอ๋อ ไม่นิ่ง ไม่หาย ไม่หมุนนานเกิน),","goal":"0.98","status":"New","note":""},{"id":"kr_1240","text":"[KR 2.5] พัฒนาวางโครงสร้างระบบของ SEO เพื่อผลักดัน GEO ของ IUX24 ให้มีคะแนนสูงขึ้น","goal":"XX","status":"Continued","note":""}]}]},{"name":"Coporate affair","subtitle":"","h1Objectives":[{"id":"obj_187","title":"สร้างการรับรู้แบรนด์และส่งเสริมภาพลักษณ์  WOXAGROUP \nให้เป็นหนึ่งในองค์กรเทคโนโลยีที่โดดเด่น มีความเป็นมืออาชีพและน่าเชื่อถือ","krs":[{"id":"kr_1241","text":"เพิ่มยอด Total Reach รวมทุกแพลตฟอร์ม (FB, IG, LinkedIn, YT, Medium) ขึ้น 50% โดยมุ่งเน้นเนื้อหาประเภท Tech Expertise และ Tech Culture","goal":"0.5","total":"40.01","progress":"40%"},{"id":"kr_1243","text":"Media Coverage ระดับท้องถิ่น (ขอนแก่น) ≥ 12 ชิ้น","goal":"12.0","total":"","progress":"0%"},{"id":"kr_1245","text":"Media Coverage ระดับประเทศ (สื่อ Tech / Business กรุงเทพ) ≥ 6 ชิ้น","goal":"6.0","total":"","progress":"0%"},{"id":"kr_1247","text":"คะแนนรีวิว WOXA GROUP บนแพลตฟอร์ม Google Business Profile และ ATS เฉลี่ย ≥ 4.5 ดาว","goal":"4.5","total":"","progress":"0%"}]},{"id":"obj_189","title":"สร้างพันธมิตรเชิงกลยุทธ์กับภายนอกองค์กร","krs":[{"id":"kr_1249","text":"โครงการ CSR ที่มี Media Coverage ≥ 1 โครงการ","goal":"1.0","total":"","progress":"0%"},{"id":"kr_1251","text":"จำนวน MOU ที่ลงนามและมีการดำเนินงานจริง ≥ 1 หน่วยงาน","goal":"1.0","total":"","progress":"0%"},{"id":"kr_1253","text":"ได้รับคำเชิญ/เข้าร่วม Event  (เช่น งาน Tech / Business Event / Showcase / งานตามวันสำคัญ ฯลฯ)   \nงานระดับมหาวิทยาลัย และจังหวัด ≥ 5 ครั้ง","goal":"5.0","total":"2.0","progress":"40%"},{"id":"kr_1255","text":"External Stakeholder Satisfaction ≥ 85% (หน่วยงานภาครัฐ + มหาวิทยาลัย)","goal":"85.0","total":"100.0","progress":"100%"},{"id":"kr_1257","text":"Speaker / Event Showcase (เช่น งาน Tech / Business Event / Showcase ฯลฯ) Global Event ≥ 2 ครั้ง ต่อปี","goal":"2.0","total":"1.0","progress":"50%"}]},{"id":"obj_191","title":"สร้าง WOXAGROUP ให้เป็นบริษัทที่ดึงดูด \"TALENT\" และคนรุ่นใหม่ให้มาทำงาน","krs":[{"id":"kr_1259","text":"ออก Job Event/Job fair งานระดับจังหวัด และประเทศ ≥ 2 ครั้ง/ปี","goal":"2.0","total":"","progress":"50%"},{"id":"kr_1261","text":"(Job Event/Job fair) : เพื่อหา Talent ≥ 30% ของผู้เข้าร่วม","goal":"30.0","total":"","progress":"0%"},{"id":"kr_1263","text":"Application Rate ≥ 85%","goal":"85.0","total":"100.0","progress":"100%"},{"id":"kr_1265","text":"Candidate Satisfaction Score (CSAT) ตลอดกระบวนการสรรหา ≥ 90%","goal":"90.0","total":"","progress":"0%"}]},{"id":"obj_193","title":"สร้างวัฒนธรรมที่สนับสนุนการทำงานร่วมกันภายในองค์กร","krs":[{"id":"kr_1267","text":"จัด Internal Engagement Activities ≥ 6 ครั้งต่อปี","goal":"6.0","total":"1.0","progress":"17%"},{"id":"kr_1269","text":"Employee Engagement Score ≥ 90%","goal":"90.0","total":"84.078","progress":"93%"}]}],"h2Objectives":[{"id":"obj_188","title":"สร้างการรับรู้แบรนด์และส่งเสริมภาพลักษณ์  WOXAGROUP \nให้เป็นหนึ่งในองค์กรเทคโนโลยีที่โดดเด่น มีความเป็นมืออาชีพและน่าเชื่อถือ","krs":[{"id":"kr_1242","text":"เพิ่มยอด Total Reach รวมทุกแพลตฟอร์ม (FB, IG, LinkedIn, YT, Medium) ขึ้น 80% จากปี2025 โดยมุ่งเน้นเนื้อหาประเภท Tech Expertise และ Tech Culture","goal":"0.8","status":"Scaled","note":""},{"id":"kr_1244","text":"Media Coverage ระดับท้องถิ่น (ขอนแก่น) ≥ 12 ชิ้น","goal":"12.0","status":"Continued","note":""},{"id":"kr_1246","text":"Media Coverage ระดับประเทศ (สื่อ Tech / Business กรุงเทพ) ≥ 6 ชิ้น","goal":"6.0","status":"Continued","note":""},{"id":"kr_1248","text":"คะแนนรีวิว WOXA GROUP บนแพลตฟอร์ม Google Business Profile และ ATS เฉลี่ย ≥ 4.5 ดาว","goal":"4.5","status":"Continued","note":""}]},{"id":"obj_190","title":"สร้างพันธมิตรเชิงกลยุทธ์กับภายนอกองค์กร","krs":[{"id":"kr_1250","text":"โครงการ CSR ที่มี Media Coverage ≥ 1 โครงการ","goal":"1.0","status":"Continued","note":""},{"id":"kr_1252","text":"จำนวน MOU ที่ลงนามและมีการดำเนินงานจริง ≥ 1 หน่วยงาน","goal":"1.0","status":"Continued","note":""},{"id":"kr_1254","text":"ได้รับคำเชิญ/เข้าร่วม Event  (เช่น งาน Tech / Business Event / Showcase / งานตามวันสำคัญ ฯลฯ)   \nงานระดับมหาวิทยาลัย และจังหวัด ≥ 5 ครั้ง","goal":"5.0","status":"Continued","note":""},{"id":"kr_1256","text":"External Stakeholder Satisfaction ≥ 90% (หน่วยงานภาครัฐ + มหาวิทยาลัย)","goal":"90.0","status":"Scaled","note":""},{"id":"kr_1258","text":"Speaker / Event Showcase (เช่น งาน Tech / Business Event / Showcase ฯลฯ) Global Event ≥ 2 ครั้ง ต่อปี","goal":"2.0","status":"Continued","note":""}]},{"id":"obj_192","title":"สร้าง WOXAGROUP ให้เป็นบริษัทที่ดึงดูด \"TALENT\" และคนรุ่นใหม่ให้มาทำงาน","krs":[{"id":"kr_1260","text":"ออก Job Event/Job fair งานระดับจังหวัด และประเทศ ≥ 2 ครั้ง/ปี","goal":"2.0","status":"Continued","note":""},{"id":"kr_1262","text":"(Job Event/Job fair) : เพื่อหา Talent ≥ 30% ของผู้เข้าร่วม","goal":"30.0","status":"Continued","note":""},{"id":"kr_1264","text":"Application Rate ≥ 85%","goal":"85.0","status":"Continued","note":""},{"id":"kr_1266","text":"Candidate Satisfaction Score (CSAT) ตลอดกระบวนการสรรหา ≥ 90%","goal":"90.0","status":"Continued","note":""}]},{"id":"obj_194","title":"สร้างวัฒนธรรมที่สนับสนุนการทำงานร่วมกันภายในองค์กร","krs":[{"id":"kr_1268","text":"จัด Internal Engagement Activities ≥ 6 ครั้งต่อปี","goal":"6.0","status":"Continued","note":""},{"id":"kr_1270","text":"Employee Engagement Score ≥ 90%","goal":"90.0","status":"Continued","note":""}]}]}];
+
+let _kc=1000,_oc=100;
+function nkid(){return 'kr_'+(++_kc);}
+function noid(){return 'obj_'+(++_oc);}
+
+function ns(s){
+  if(!s) return 'Continued';
+  const l=String(s).toLowerCase();
+  if(l.includes('scal')) return 'Scaled';
+  if(l.includes('continu')) return 'Continued';
+  if(l.includes('new')) return 'New';
+  if(l.includes('done')) return 'Done';
+  return 'Continued';
+}
+
+const teamsData=RAW_DATA.map((t,i)=>({
+  ...t,idx:i,
+  h2Objectives:t.h2Objectives.map(o=>({
+    ...o,id:o.id||noid(),
+    krs:o.krs.map(k=>({...k,id:k.id||nkid(),status:ns(k.status),note:k.note||'',goal:k.goal!=null?String(k.goal):''}))
+  }))
+}));
+
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(tab==='overview'?'overview-page':'detail-page').classList.add('active');
+}
+
+function renderOverview(){
+  const grid=document.getElementById('teams-grid');
+  grid.innerHTML=teamsData.map((t,i)=>{
+    const a=ANALYSES[i]||{};
+    const counts={Scaled:0,Continued:0,New:0,Done:0};
+    t.h2Objectives.forEach(o=>o.krs.forEach(k=>counts[k.status]=(counts[k.status]||0)+1));
+    const total=Object.values(counts).reduce((s,v)=>s+v,0)||1;
+    const color=TEAM_COLORS[i],icon=TEAM_ICONS[i];
+    const bars=['Scaled','Continued','New','Done'].map(s=>`<div class="dist-seg ${s}" style="width:${(counts[s]||0)/total*100}%"></div>`).join('');
+    const badges=['Scaled','Continued','New','Done'].filter(s=>counts[s]).map(s=>`<span class="dist-badge ${s}">${s}: ${counts[s]}</span>`).join('');
+    return `<div class="team-card">
+      <div class="team-card-header">
+        <div class="tc-badge" style="background:${color}20">${icon}</div>
+        <div><div class="tc-name" style="color:${color}">${t.name}</div><div class="tc-sub">${t.subtitle||''}</div></div>
+        <span class="tc-link" onclick="goToTeam(${i})">ดูรายละเอียด →</span>
+      </div>
+      <div class="team-card-body">
+        <div class="analysis-headline">🔍 ${esc(a.headline||'')}</div>
+        <div class="analysis-detail">${esc(a.detail||'')}</div>
+        <div class="highlight-pill">💡 ${esc(a.highlight||'')}</div>
+        <div class="kr-dist">
+          <div class="dist-label"><span>การกระจาย KR H2</span><span style="font-weight:600">${total} KRs</span></div>
+          <div class="dist-bar">${bars}</div>
+          <div class="dist-badges">${badges}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function goToTeam(idx){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[1].classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('detail-page').classList.add('active');
+  setTimeout(()=>{document.getElementById('team-'+idx)?.scrollIntoView({behavior:'smooth',block:'start'});setActive(idx);},100);
+}
+
+function renderSidebar(){
+  document.getElementById('sidebar-list').innerHTML=teamsData.map((t,i)=>
+    `<div class="sidebar-item" data-idx="${i}" onclick="goToTeam(${i})">
+      <span class="sidebar-dot" style="background:${TEAM_COLORS[i]}"></span>
+      <span><span style="font-weight:600">${t.name}</span><span class="sidebar-subtitle">${t.subtitle||''}</span></span>
+    </div>`
+  ).join('');
+}
+function setActive(idx){
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  document.querySelector(`.sidebar-item[data-idx="${idx}"]`)?.classList.add('active');
+}
+
+function renderTeams(){
+  document.getElementById('teams-container').innerHTML=teamsData.map((t,i)=>renderTeam(t,i)).join('');
+}
+
+function renderTeam(team,i){
+  const color=TEAM_COLORS[i],icon=TEAM_ICONS[i];
+  const totalKrs=team.h2Objectives.reduce((s,o)=>s+o.krs.length,0);
+  return `<div class="team-section" id="team-${i}" data-idx="${i}">
+    <div class="team-header">
+      <div class="team-badge" style="background:${color}20">${icon}</div>
+      <div><div class="team-name" style="color:${color}">${team.name}</div><div class="team-subtitle">${team.subtitle||''}</div></div>
+      <div class="team-kr-count">${totalKrs} KRs</div>
+    </div>
+    <div class="okr-grid">
+      <div class="okr-col">
+        <div class="col-label old">H1/2026 — แผนเดิม (Q1–Q2)</div>
+        ${team.h1Objectives&&team.h1Objectives.length
+          ? team.h1Objectives.map(renderOldObj).join('')
+          : '<p style="font-size:12px;color:var(--text-muted);font-style:italic;padding:12px;background:white;border:1px solid var(--border);border-radius:10px;">ทีมนี้มีการปรับ OKR ใหม่ทั้งหมดใน H2/2026</p>'}
+      </div>
+      <div class="okr-col">
+        <div class="col-label new-col">H2/2026 — แผนใหม่ (Q3–Q4) ✏️</div>
+        ${team.h2Objectives.map((obj,oi)=>renderNewObj(obj,i,oi,color)).join('')}
+        <button class="add-obj-btn" onclick="addObjective(${i})">+ เพิ่ม Objective</button>
+      </div>
+    </div>
+  </div><hr class="team-divider">`;
+}
+
+function pctColor(p){
+  const n=parseFloat(p);
+  if(isNaN(n)) return '#94a3b8';
+  if(n>=80) return '#059669';
+  if(n>=50) return '#d97706';
+  return '#dc2626';
+}
+
+function renderOldObj(obj){
+  return `<div class="objective-block old-obj">
+    <div class="obj-header"><span class="obj-num">O</span><span class="obj-text">${esc(obj.title)}</span></div>
+    <div class="krs-list">${(obj.krs||[]).map(k=>{
+      const p=k.progress||'';
+      const pNum=parseFloat(p);
+      const pW=isNaN(pNum)?0:Math.min(pNum,100);
+      const pCol=pctColor(p);
+      const progHtml=p?`<div class="kr-progress-wrap">
+        <span class="kr-progress-pct" style="color:${pCol}">${p}</span>
+        <div class="kr-progress-bar-bg"><div class="kr-progress-bar-fill" style="width:${pW}%;background:${pCol}"></div></div>
+      </div>`:'';
+      return `<div class="kr-item"><span class="kr-bullet"></span><span class="kr-text">${esc(k.text)}</span>${k.goal?`<span class="kr-goal">${esc(k.goal)}</span>`:''}${progHtml}</div>`;
+    }).join('')}</div>
+  </div>`;
+}
+
+function renderNewObj(obj,teamIdx,objIdx,color){
+  return `<div class="objective-block" id="obj-${obj.id}">
+    <div class="obj-header">
+      <span class="obj-num" style="background:${color}">${objIdx+1}</span>
+      <span class="obj-text" contenteditable="true" onblur="updateObjTitle('${obj.id}',${teamIdx},this.textContent)">${esc(obj.title)}</span>
+      <button class="obj-del" onclick="deleteObjective(${teamIdx},'${obj.id}')">✕</button>
+    </div>
+    <div class="krs-list" id="krs-${obj.id}">${obj.krs.map(k=>renderKr(k,obj.id)).join('')}</div>
+    <button class="add-kr-btn" onclick="addKr('${obj.id}',${teamIdx})">+ เพิ่ม KR</button>
+  </div>`;
+}
+
+function renderKr(kr,objId){
+  const g=kr.goal&&kr.goal!='null'&&kr.goal!='None'&&kr.goal.trim()?kr.goal:'';
+  return `<div class="kr-item" id="kr-${kr.id}" data-kr-id="${kr.id}" data-obj-id="${objId}">
+    <span class="kr-bullet"></span>
+    <div style="flex:1;min-width:0">
+      <div class="kr-text" contenteditable="true" onblur="updateKrField('${kr.id}','text',this.textContent)">${esc(kr.text)}</div>
+      <div class="kr-note" contenteditable="true" onblur="updateKrField('${kr.id}','note',this.textContent)">${esc(kr.note||'')}</div>
+    </div>
+    ${g?`<span class="kr-goal" contenteditable="true" onblur="updateKrField('${kr.id}','goal',this.textContent)">${esc(g)}</span>`:''}
+    <span class="kr-status"><span class="status-badge ${kr.status}" onclick="openDD(event,'${kr.id}')">${kr.status}</span></span>
+    <button class="kr-del" onclick="deleteKr('${objId}','${kr.id}')">✕</button>
+  </div>`;
+}
+
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function findKr(krId){for(const t of teamsData)for(const o of t.h2Objectives){const k=o.krs.find(k=>k.id===krId);if(k)return{k,o,t};}return null;}
+function findObj(objId,tIdx){const t=teamsData[tIdx];return t?{o:t.h2Objectives.find(o=>o.id===objId),t}:null;}
+function updateKrField(krId,field,val){const f=findKr(krId);if(f){f.k[field]=val.trim();updateStats();}}
+function updateObjTitle(objId,tIdx,val){const r=findObj(objId,parseInt(tIdx));if(r&&r.o)r.o.title=val.trim();}
+
+function addKr(objId,tIdx){
+  const r=findObj(objId,parseInt(tIdx));if(!r||!r.o)return;
+  const nk={id:nkid(),text:'Key Result ใหม่',goal:'',status:'New',note:''};
+  r.o.krs.push(nk);
+  const list=document.getElementById('krs-'+objId);
+  const d=document.createElement('div');d.innerHTML=renderKr(nk,objId);
+  list.appendChild(d.firstElementChild);updateStats();
+  document.getElementById('kr-'+nk.id)?.querySelector('.kr-text')?.focus();
+}
+function deleteKr(objId,krId){
+  const f=findKr(krId);if(!f)return;
+  f.o.krs=f.o.krs.filter(k=>k.id!==krId);
+  document.getElementById('kr-'+krId)?.remove();updateStats();
+}
+function addObjective(tIdx){
+  const t=teamsData[tIdx];if(!t)return;
+  const no={id:noid(),title:'Objective ใหม่',krs:[]};
+  t.h2Objectives.push(no);
+  const color=TEAM_COLORS[tIdx];
+  const col=document.querySelector(`#team-${tIdx} .okr-col:last-child`);
+  const btn=col?.querySelector('.add-obj-btn');
+  const d=document.createElement('div');d.innerHTML=renderNewObj(no,tIdx,t.h2Objectives.length-1,color);
+  col?.insertBefore(d.firstElementChild,btn);updateStats();
+}
+function deleteObjective(tIdx,objId){
+  const t=teamsData[tIdx];if(!t)return;
+  t.h2Objectives=t.h2Objectives.filter(o=>o.id!==objId);
+  document.getElementById('obj-'+objId)?.remove();updateStats();
+}
+
+let _akid=null;
+function openDD(e,krId){e.stopPropagation();_akid=krId;const dd=document.getElementById('status-dropdown');const r=e.target.getBoundingClientRect();dd.style.display='block';dd.style.top=(r.bottom+4)+'px';dd.style.left=r.left+'px';}
+function setStatus(s){if(!_akid)return;const f=findKr(_akid);if(f){f.k.status=s;const b=document.querySelector(`#kr-${_akid} .status-badge`);if(b){b.className='status-badge '+s;b.textContent=s;}updateStats();}closeDD();}
+function closeDD(){document.getElementById('status-dropdown').style.display='none';_akid=null;}
+document.addEventListener('click',closeDD);
+
+function updateStats(){
+  let t=0,s=0,c=0,n=0,d=0;
+  for(const tm of teamsData)for(const o of tm.h2Objectives)for(const k of o.krs){
+    t++;if(k.status==='Scaled')s++;else if(k.status==='Continued')c++;else if(k.status==='New')n++;else if(k.status==='Done')d++;
+  }
+  document.getElementById('cnt-total').textContent=t;
+  document.getElementById('cnt-scaled').textContent=s;
+  document.getElementById('cnt-continued').textContent=c;
+  document.getElementById('cnt-new').textContent=n;
+  document.getElementById('cnt-done').textContent=d;
+  document.getElementById('big-scaled').textContent=s;
+  document.getElementById('big-new').textContent=n;
+  document.getElementById('big-done').textContent=d;
+  teamsData.forEach((t,i)=>{const cnt=document.querySelector(`#team-${i} .team-kr-count`);if(cnt)cnt.textContent=t.h2Objectives.reduce((s,o)=>s+o.krs.length,0)+' KRs';});
+}
+
+function exportCSV(){
+  const rows=[['ทีม','Subtitle','Objective','Key Result','Goal','สถานะ','หมายเหตุ']];
+  for(const t of teamsData)for(const o of t.h2Objectives)for(const k of o.krs)
+    rows.push([t.name,t.subtitle||'',o.title,k.text,k.goal||'',k.status,k.note||'']);
+  const csv=rows.map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Woxa_OKR_H2_2026.csv';a.click();URL.revokeObjectURL(url);
+}
+
+function initScrollSpy(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setActive(parseInt(e.target.dataset.idx));});},{rootMargin:'-15% 0px -70% 0px'});
+  document.querySelectorAll('.team-section').forEach(el=>obs.observe(el));
+}
+
+document.getElementById('hero-date').textContent=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+renderSidebar();
+renderTeams();
+renderOverview();
+updateStats();
+setTimeout(initScrollSpy,200);
+</script>
+</body>
+</html>
